@@ -67,25 +67,25 @@ document.addEventListener("DOMContentLoaded", function () {
     var html = "";
     for (i = 0; i < filtered.length; i++) {
       p = filtered[i];
-      html += '<article class="product-card" data-id="' + p.id + '" data-category="' + p.category + '" data-price="' + p.price + '" data-name="' + p.name + '">' +
-        '<div class="card-thumb">' +
+      html += '<article class="kartu-produk product-card" data-id="' + p.id + '" data-category="' + p.category + '" data-price="' + p.price + '" data-name="' + p.name + '">' +
+        '<div class="gambar-produk card-thumb">' +
           '<a href="detail-produk.html?id=' + p.id + '">' +
             '<img src="' + p.image + '" alt="' + p.name + '">' +
           '</a>' +
-          '<button class="wishlist-btn" aria-label="Tambah favorit" title="Tambah favorit">🤍</button>' +
+          '<button class="tombol-suka wishlist-btn" aria-label="Tambah favorit" title="Tambah favorit">🤍</button>' +
         '</div>' +
-        '<div class="card-body">' +
-          '<span class="card-category">' + p.category + '</span>' +
-          '<h3 class="card-title"><a href="detail-produk.html?id=' + p.id + '">' + p.name + '</a></h3>' +
-          '<div class="card-rating">' +
-            '<span class="star">★</span>' +
-            '<span class="rating-text">' + p.rating + ' · ' + p.reviewsCount + ' ulasan</span>' +
+        '<div class="detail-produk card-body">' +
+          '<span class="kategori-produk card-category">' + p.category + '</span>' +
+          '<h3 class="nama-produk card-title"><a href="detail-produk.html?id=' + p.id + '">' + p.name + '</a></h3>' +
+          '<div class="bintang-produk card-rating">' +
+            '<span class="bintang star">★</span>' +
+            '<span class="teks-ulasan rating-text">' + p.rating + ' · ' + p.reviewsCount + ' ulasan</span>' +
           '</div>' +
-          '<div class="card-price">' +
-            '<span class="current-price">' + rupiah(p.price) + '</span>' +
-            '<span class="discount-price">' + rupiah(p.oldPrice) + '</span>' +
+          '<div class="harga-produk card-price">' +
+            '<span class="harga-sekarang current-price">' + rupiah(p.price) + '</span>' +
+            '<span class="harga-coret discount-price">' + rupiah(p.oldPrice) + '</span>' +
           '</div>' +
-          '<button class="btn btn-add-cart" data-id="' + p.id + '">+ Keranjang</button>' +
+          '<button class="tombol-beli btn btn-add-cart" data-id="' + p.id + '">+ Keranjang</button>' +
         '</div>' +
       '</article>';
     }
@@ -98,18 +98,19 @@ document.addEventListener("DOMContentLoaded", function () {
   // Pasang events pada card
   function pasangEventCard() {
     // Wishlist Toggle
-    var wishBtns = document.querySelectorAll(".wishlist-btn");
+    var wishBtns = document.querySelectorAll(".tombol-suka, .wishlist-btn");
     var j;
     for (j = 0; j < wishBtns.length; j++) {
       wishBtns[j].addEventListener("click", function (e) {
         e.preventDefault();
+        this.classList.toggle("aktif");
         this.classList.toggle("active");
-        this.textContent = this.classList.contains("active") ? "❤️" : "🤍";
+        this.textContent = (this.classList.contains("aktif") || this.classList.contains("active")) ? "❤️" : "🤍";
       });
     }
 
     // Tambah ke keranjang
-    var addBtns = document.querySelectorAll(".btn-add-cart");
+    var addBtns = document.querySelectorAll(".tombol-beli, .btn-add-cart");
     for (j = 0; j < addBtns.length; j++) {
       addBtns[j].addEventListener("click", function (e) {
         e.preventDefault();

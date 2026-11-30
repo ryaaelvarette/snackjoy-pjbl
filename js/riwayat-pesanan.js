@@ -80,33 +80,33 @@ document.addEventListener("DOMContentLoaded", function () {
           var prodFound = getProductByName(item.name);
           if (prodFound) itemImg = prodFound.image;
         }
-        itemsHtml += '<div class="preview-item">' +
-          '<div class="preview-thumb"><img src="' + itemImg + '" alt="' + item.name + '"></div>' +
-          '<div class="preview-info">' +
-            '<div class="preview-name">' + item.name + '</div>' +
-            '<div class="preview-qty">' + item.qty + ' pcs</div>' +
+        itemsHtml += '<div class="baris-barang preview-item">' +
+          '<div class="gambar-barang preview-thumb"><img src="' + itemImg + '" alt="' + item.name + '"></div>' +
+          '<div class="detail-barang preview-info">' +
+            '<div class="nama-barang preview-name">' + item.name + '</div>' +
+            '<div class="jumlah-barang preview-qty">' + item.qty + ' pcs</div>' +
           '</div>' +
-          '<div class="preview-price">' + formatRupiah(item.price * item.qty) + '</div>' +
+          '<div class="harga-barang preview-price">' + formatRupiah(item.price * item.qty) + '</div>' +
         '</div>';
       }
 
-      html += '<article class="order-card">' +
-        '<div class="order-card-header">' +
-          '<div class="order-meta-info">' +
-            '<span class="order-id">#' + order.id + '</span>' +
-            '<span class="order-date">• ' + order.date + '</span>' +
+      html += '<article class="kartu-pesanan order-card">' +
+        '<div class="kepala-pesanan order-card-header">' +
+          '<div class="info-pesanan order-meta-info">' +
+            '<span class="id-pesanan order-id">#' + order.id + '</span>' +
+            '<span class="tanggal-pesanan order-date">• ' + order.date + '</span>' +
           '</div>' +
-          '<span class="order-status ' + getStatusClass(order.status) + '">' + order.status + '</span>' +
+          '<span class="lencana-status order-status ' + getStatusClass(order.status) + '">' + order.status + '</span>' +
         '</div>' +
-        '<div class="order-items-preview">' + itemsHtml + '</div>' +
-        '<div class="order-card-footer">' +
+        '<div class="isi-pesanan order-items-preview">' + itemsHtml + '</div>' +
+        '<div class="kaki-pesanan order-card-footer">' +
           '<div>' +
-            '<div class="total-label">Total Pesanan:</div>' +
-            '<div class="total-amount">' + formatRupiah(order.total) + '</div>' +
+            '<div class="label-total total-label">Total Pesanan:</div>' +
+            '<div class="nilai-total total-amount">' + formatRupiah(order.total) + '</div>' +
           '</div>' +
-          '<div class="order-card-actions">' +
-            '<a href="detail-pesanan.html?id=' + order.id + '" class="btn-detail" style="display:inline-block;text-align:center;">Lihat Detail</a>' +
-            '<a href="katalog.html" class="btn-reorder">Beli Lagi</a>' +
+          '<div class="aksi-pesanan order-card-actions">' +
+            '<a href="detail-pesanan.html?id="' + order.id + '" class="tombol-detail btn-detail" style="display:inline-block;text-align:center;">Lihat Detail</a>' +
+            '<a href="katalog.html" class="tombol-beli-lagi btn-reorder">Beli Lagi</a>' +
           '</div>' +
         '</div>' +
       '</article>';

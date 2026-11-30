@@ -1,16 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
-:root {
-  --orange: #f5a623;
-  --orange-dark: #e8820c;
-  --brown: #2b1d14;
-  --text: #2b2b2b;
-  --muted: #8a8a8a;
-  --line: #eadfce;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-}
-
+/* 1. Pengaturan Dasar */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -18,166 +8,185 @@
 }
 
 body {
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  color: var(--text);
-  background: #fdf3e6;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  background-color: #2b1d14;
+  color: #2b2b2b;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 20px;
 }
 
-.admin-card {
+/* 2. Kartu Admin Utama */
+.kartu-admin {
+  background-color: #ffffff;
+  border-radius: 20px;
   width: 100%;
-  max-width: 960px;
-  background: #fff;
-  border-radius: var(--radius-lg);
-  box-shadow: 0 10px 40px rgba(43, 29, 20, 0.08);
+  max-width: 900px;
+  min-height: 540px;
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
+  grid-template-columns: 1.1fr 1fr;
   overflow: hidden;
-  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
-@media (max-width: 768px) {
-  .admin-card {
-    grid-template-columns: 1fr;
-  }
-  .branding-panel {
-    display: none;
-  }
-}
-
-/* Panel Kiri / Branding Admin */
-.branding-panel {
-  background: linear-gradient(145deg, #2b1d14 0%, #3d291c 100%);
-  color: #fff;
-  padding: 48px;
+/* 3. Panel Merek Kiri */
+.panel-merek {
+  background-color: #1a100b;
+  color: #ffffff;
+  padding: 44px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  position: relative;
 }
 
-.branding-panel .logo {
-  font-size: 24px;
+.logo-admin {
+  font-size: 22px;
   font-weight: 800;
-  color: var(--orange);
+  color: #f5a623;
+  letter-spacing: -0.5px;
 }
 
-.branding-content h2 {
-  font-size: 26px;
-  font-weight: 800;
-  line-height: 1.3;
+.label-admin {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(245, 166, 35, 0.15);
+  color: #f5a623;
+  font-size: 11px;
+  font-weight: 700;
   margin-bottom: 12px;
 }
 
-.branding-content p {
-  color: #c4b5a5;
-  font-size: 14px;
+.isi-merek h2 {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.isi-merek p {
+  font-size: 13px;
+  color: #b5a494;
   line-height: 1.6;
 }
 
-.admin-badge-tag {
-  display: inline-block;
-  background: rgba(245, 166, 35, 0.2);
-  color: var(--orange);
-  padding: 4px 12px;
-  border-radius: 9999px;
+.teks-hak-cipta-admin {
   font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 16px;
+  color: #8f7e71;
 }
 
-/* Form Panel */
-.form-panel {
-  padding: 48px;
+/* 4. Panel Formulir Kanan */
+.panel-formulir {
+  padding: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.form-panel h1 {
+.panel-formulir h1 {
   font-size: 24px;
   font-weight: 800;
-  color: var(--brown);
+  color: #2b1d14;
   margin-bottom: 6px;
 }
 
-.form-panel p {
-  color: var(--muted);
+.panel-formulir p {
   font-size: 13px;
-  margin-bottom: 28px;
+  color: #8a8a8a;
+  margin-bottom: 24px;
 }
 
-.form-group {
-  margin-bottom: 20px;
+/* 5. Kolom Input */
+.grup-input {
+  margin-bottom: 18px;
 }
 
-.form-group label {
+.grup-input label {
   display: block;
   font-size: 13px;
   font-weight: 600;
-  color: var(--brown);
-  margin-bottom: 8px;
+  color: #2b1d14;
+  margin-bottom: 6px;
 }
 
-.input-wrapper {
-  position: relative;
+.wadah-input {
   display: flex;
   align-items: center;
-}
-
-.input-wrapper span {
-  position: absolute;
-  left: 14px;
-  font-size: 16px;
-}
-
-.input-wrapper input {
-  width: 100%;
-  padding: 12px 14px 12px 42px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--line);
-  background: #faf6f0;
-  font-family: inherit;
-  font-size: 14px;
-  outline: none;
+  border: 1.5px solid #eadfce;
+  border-radius: 10px;
+  background-color: #faf6f0;
+  padding: 0 14px;
   transition: all 0.2s;
 }
 
-.input-wrapper input:focus {
-  border-color: var(--orange);
-  background: #fff;
-  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.15);
+.wadah-input:focus-within {
+  border-color: #f5a623;
+  background-color: #ffffff;
 }
 
-.btn-admin-submit {
+.wadah-input span {
+  font-size: 16px;
+  margin-right: 10px;
+}
+
+.wadah-input input {
   width: 100%;
-  padding: 13px;
-  background: var(--orange);
-  color: #fff;
+  padding: 12px 0;
+  border: none;
+  background-color: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  color: #2b1d14;
+}
+
+/* 6. Tombol Aksi */
+.tombol-masuk-admin {
+  width: 100%;
+  padding: 13px 0;
+  background-color: #f5a623;
+  color: #ffffff;
   font-weight: 800;
   font-size: 14px;
-  border-radius: var(--radius-md);
+  border-radius: 10px;
   border: none;
   cursor: pointer;
-  margin-top: 10px;
-  transition: background 0.2s;
+  box-shadow: 0 4px 12px rgba(245, 166, 35, 0.4);
+  transition: all 0.2s;
+  margin-top: 8px;
 }
 
-.btn-admin-submit:hover {
-  background: var(--orange-dark);
+.tombol-masuk-admin:hover {
+  background-color: #e8820c;
+  transform: translateY(-2px);
 }
 
-.back-to-store {
+.tautan-kembali {
   display: block;
   text-align: center;
-  margin-top: 24px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
+  margin-top: 20px;
+  font-size: 12px;
+  color: #8a8a8a;
   text-decoration: none;
+  font-weight: 600;
 }
 
-.back-to-store:hover {
-  color: var(--orange-dark);
+.tautan-kembali:hover {
+  color: #f5a623;
+}
+
+/* 7. Responsif Layar Kecil */
+@media (max-width: 760px) {
+  .kartu-admin {
+    grid-template-columns: 1fr;
+  }
+  .panel-merek {
+    display: none;
+  }
+  .panel-formulir {
+    padding: 32px 24px;
+  }
 }

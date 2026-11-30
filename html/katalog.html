@@ -8,277 +8,275 @@
 </head>
 <body>
 
-  <!-- Top Navbar -->
-  <header class="navbar">
-    <div class="nav-container">
-      <div class="nav-brand">
-        <a href="index-landingpage.html" class="logo">SnackJoy</a>
-      </div>
+  <!-- Menu Atas (Navbar) -->
+  <header class="menu-atas">
+    <div class="isi-menu-atas">
+      <a href="index-landingpage.html" class="logo-toko">SnackJoy</a>
 
-      <nav class="nav-links">
+      <nav class="link-menu">
         <a href="index-landingpage.html">Beranda</a>
-        <a href="katalog.html" class="active">Katalog</a>
+        <a href="katalog.html" class="aktif">Katalog</a>
         <a href="produk.html">Produk</a>
         <a href="riwayat-pesanan.html">Riwayat Pesanan</a>
         <a href="ulasan.html">Ulasan</a>
       </nav>
 
-      <div class="nav-actions">
-        <div class="search-box">
+      <div class="tombol-aksi-atas">
+        <div class="kotak-cari">
           <input type="text" id="searchInput" placeholder="🔍 Cari camilan favoritmu...">
         </div>
-        <a href="keranjang.html" class="icon-btn cart-btn" id="cartBtn" aria-label="Keranjang Belanja">
+        <a href="keranjang.html" class="tombol-ikon tombol-keranjang" id="cartBtn">
           <span>🛒</span>
-          <span class="badge" id="cartBadge">0</span>
+          <span class="angka-keranjang" id="cartBadge">0</span>
         </a>
-        <a href="login.html" class="icon-btn profile-btn" aria-label="Profil Pengguna">
+        <a href="login.html" class="tombol-ikon tombol-profil">
           <span>👤</span>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Page Header Title -->
-  <section class="page-header">
-    <div class="container">
+  <!-- Judul Halaman -->
+  <section class="judul-halaman">
+    <div class="pembungkus">
       <h1>Katalog Camilan</h1>
       <p id="productCount">120 produk tersedia · temukan camilan favoritmu di sini</p>
     </div>
   </section>
 
-  <!-- Main Content: Filter + Product Grid -->
-  <main class="container main-content">
+  <!-- Area Utama: Filter Kiri + Daftar Produk Kanan -->
+  <main class="pembungkus area-utama">
     
-    <!-- Sidebar Filter -->
-    <aside class="sidebar-filter">
-      <div class="filter-head">
+    <!-- Kotak Filter Samping -->
+    <aside class="kotak-filter">
+      <div class="atas-filter">
         <h3>Filter</h3>
-        <button type="button" id="resetFilter" class="btn-reset">Reset</button>
+        <button type="button" id="resetFilter" class="tombol-reset">Reset</button>
       </div>
 
-      <!-- Kategori Filter -->
-      <div class="filter-group">
+      <!-- Filter Kategori -->
+      <div class="bagian-filter">
         <h4>Kategori</h4>
-        <div class="filter-options">
-          <label class="custom-checkbox">
+        <div class="daftar-centang">
+          <label class="pilihan-centang">
             <input type="checkbox" name="category" value="Cookies" checked>
-            <span class="checkmark">✓</span>
-            <span class="label-text">Cookies</span>
+            <span class="tanda-centang">✓</span>
+            <span class="nama-kategori">Cookies</span>
           </label>
-          <label class="custom-checkbox">
+          <label class="pilihan-centang">
             <input type="checkbox" name="category" value="Keripik" checked>
-            <span class="checkmark">✓</span>
-            <span class="label-text">Keripik</span>
+            <span class="tanda-centang">✓</span>
+            <span class="nama-kategori">Keripik</span>
           </label>
-          <label class="custom-checkbox">
+          <label class="pilihan-centang">
             <input type="checkbox" name="category" value="Wafer" checked>
-            <span class="checkmark">✓</span>
-            <span class="label-text">Wafer</span>
+            <span class="tanda-centang">✓</span>
+            <span class="nama-kategori">Wafer</span>
           </label>
-          <label class="custom-checkbox">
+          <label class="pilihan-centang">
             <input type="checkbox" name="category" value="Biskuit" checked>
-            <span class="checkmark">✓</span>
-            <span class="label-text">Biskuit</span>
+            <span class="tanda-centang">✓</span>
+            <span class="nama-kategori">Biskuit</span>
           </label>
-          <label class="custom-checkbox">
+          <label class="pilihan-centang">
             <input type="checkbox" name="category" value="Kacang" checked>
-            <span class="checkmark">✓</span>
-            <span class="label-text">Kacang</span>
+            <span class="tanda-centang">✓</span>
+            <span class="nama-kategori">Kacang</span>
           </label>
         </div>
       </div>
 
-      <!-- Rentang Harga Filter -->
-      <div class="filter-group">
+      <!-- Filter Rentang Harga -->
+      <div class="bagian-filter">
         <h4>Rentang Harga</h4>
-        <div class="price-range-inputs">
-          <div class="price-box">
+        <div class="rentang-harga">
+          <div class="angka-harga">
             <span>Rp 10.000</span>
           </div>
-          <div class="price-box">
+          <div class="angka-harga">
             <span>Rp 75.000</span>
           </div>
         </div>
-        <div class="slider-bar">
-          <div class="slider-progress"></div>
+        <div class="garis-geser">
+          <div class="isi-geser"></div>
         </div>
       </div>
 
-      <!-- Filter Apply Button -->
-      <button type="button" id="applyFilter" class="btn btn-apply">Terapkan Filter</button>
+      <!-- Tombol Terapkan -->
+      <button type="button" id="applyFilter" class="tombol-terapkan">Terapkan Filter</button>
     </aside>
 
-    <!-- Product Grid Section -->
-    <section class="products-section">
-      <div class="products-grid" id="productsGrid">
+    <!-- Area Produk -->
+    <section class="area-produk">
+      <div class="daftar-produk" id="productsGrid">
 
-        <!-- Card 1 -->
-        <article class="product-card" data-category="Cookies" data-price="24500" data-name="Choco Chip Cookies Premium">
-          <div class="card-thumb">
+        <!-- Kartu 1 -->
+        <article class="kartu-produk" data-category="Cookies" data-price="24500" data-name="Choco Chip Cookies Premium">
+          <div class="gambar-produk">
             <a href="detail-produk.html?id=1">
               <img src="../assets/images/choco-chip-cookies.png" alt="Choco Chip Cookies Premium">
             </a>
-            <button class="wishlist-btn" aria-label="Tambah ke favorit" title="Tambah favorit">🤍</button>
+            <button type="button" class="tombol-suka">🤍</button>
           </div>
-          <div class="card-body">
-            <span class="card-category">Cookies</span>
-            <h3 class="card-title"><a href="detail-produk.html?id=1">Choco Chip Cookies Premium</a></h3>
-            <div class="card-rating">
-              <span class="star">★</span>
-              <span class="rating-text">4.9 · 128 ulasan</span>
+          <div class="detail-produk">
+            <span class="kategori-produk">Cookies</span>
+            <h3 class="nama-produk"><a href="detail-produk.html?id=1">Choco Chip Cookies Premium</a></h3>
+            <div class="bintang-produk">
+              <span class="bintang">★</span>
+              <span class="teks-ulasan">4.9 · 128 ulasan</span>
             </div>
-            <div class="card-price">
-              <span class="current-price">Rp 24.500</span>
-              <span class="discount-price">Rp 35.000</span>
+            <div class="harga-produk">
+              <span class="harga-sekarang">Rp 24.500</span>
+              <span class="harga-coret">Rp 35.000</span>
             </div>
-            <button class="btn btn-add-cart" data-id="1">+ Keranjang</button>
+            <button class="tombol-beli" data-id="1">+ Keranjang</button>
           </div>
         </article>
 
-        <!-- Card 2 -->
-        <article class="product-card" data-category="Cookies" data-price="26000" data-name="Double Choco Cookies">
-          <div class="card-thumb">
+        <!-- Kartu 2 -->
+        <article class="kartu-produk" data-category="Cookies" data-price="26000" data-name="Double Choco Cookies">
+          <div class="gambar-produk">
             <a href="detail-produk.html?id=2">
               <img src="../assets/images/Ultra Fudgy Double Chocolate Cookies _ Gooey Lava Center Recipe.jpg" alt="Double Choco Cookies">
             </a>
-            <button class="wishlist-btn" aria-label="Tambah ke favorit" title="Tambah favorit">🤍</button>
+            <button type="button" class="tombol-suka">🤍</button>
           </div>
-          <div class="card-body">
-            <span class="card-category">Cookies</span>
-            <h3 class="card-title"><a href="detail-produk.html?id=2">Double Choco Cookies</a></h3>
-            <div class="card-rating">
-              <span class="star">★</span>
-              <span class="rating-text">4.8 · 96 ulasan</span>
+          <div class="detail-produk">
+            <span class="kategori-produk">Cookies</span>
+            <h3 class="nama-produk"><a href="detail-produk.html?id=2">Double Choco Cookies</a></h3>
+            <div class="bintang-produk">
+              <span class="bintang">★</span>
+              <span class="teks-ulasan">4.8 · 96 ulasan</span>
             </div>
-            <div class="card-price">
-              <span class="current-price">Rp 26.000</span>
-              <span class="discount-price">Rp 36.000</span>
+            <div class="harga-produk">
+              <span class="harga-sekarang">Rp 26.000</span>
+              <span class="harga-coret">Rp 36.000</span>
             </div>
-            <button class="btn btn-add-cart" data-id="2">+ Keranjang</button>
+            <button class="tombol-beli" data-id="2">+ Keranjang</button>
           </div>
         </article>
 
-        <!-- Card 3 -->
-        <article class="product-card" data-category="Cookies" data-price="22000" data-name="Butter Cookies Klasik">
-          <div class="card-thumb">
+        <!-- Kartu 3 -->
+        <article class="kartu-produk" data-category="Cookies" data-price="22000" data-name="Butter Cookies Klasik">
+          <div class="gambar-produk">
             <a href="detail-produk.html?id=3">
               <img src="../assets/images/Lemon Crackle Cookies.jpg" alt="Butter Cookies Klasik">
             </a>
-            <button class="wishlist-btn" aria-label="Tambah ke favorit" title="Tambah favorit">🤍</button>
+            <button type="button" class="tombol-suka">🤍</button>
           </div>
-          <div class="card-body">
-            <span class="card-category">Cookies</span>
-            <h3 class="card-title"><a href="detail-produk.html?id=3">Butter Cookies Klasik</a></h3>
-            <div class="card-rating">
-              <span class="star">★</span>
-              <span class="rating-text">4.9 · 143 ulasan</span>
+          <div class="detail-produk">
+            <span class="kategori-produk">Cookies</span>
+            <h3 class="nama-produk"><a href="detail-produk.html?id=3">Butter Cookies Klasik</a></h3>
+            <div class="bintang-produk">
+              <span class="bintang">★</span>
+              <span class="teks-ulasan">4.9 · 143 ulasan</span>
             </div>
-            <div class="card-price">
-              <span class="current-price">Rp 22.000</span>
-              <span class="discount-price">Rp 30.000</span>
+            <div class="harga-produk">
+              <span class="harga-sekarang">Rp 22.000</span>
+              <span class="harga-coret">Rp 30.000</span>
             </div>
-            <button class="btn btn-add-cart" data-id="3">+ Keranjang</button>
+            <button class="tombol-beli" data-id="3">+ Keranjang</button>
           </div>
         </article>
 
-        <!-- Card 4 -->
-        <article class="product-card" data-category="Keripik" data-price="20000" data-name="Keripik Kentang Balado">
-          <div class="card-thumb">
+        <!-- Kartu 4 -->
+        <article class="kartu-produk" data-category="Keripik" data-price="20000" data-name="Keripik Kentang Balado">
+          <div class="gambar-produk">
             <a href="detail-produk.html?id=6">
               <img src="../assets/images/Keripik Kentang Balado _ Crispy Sambal Potato Chips.jpg" alt="Keripik Kentang Balado">
             </a>
-            <button class="wishlist-btn" aria-label="Tambah ke favorit" title="Tambah favorit">🤍</button>
+            <button type="button" class="tombol-suka">🤍</button>
           </div>
-          <div class="card-body">
-            <span class="card-category">Keripik</span>
-            <h3 class="card-title"><a href="detail-produk.html?id=6">Keripik Kentang Balado</a></h3>
-            <div class="card-rating">
-              <span class="star">★</span>
-              <span class="rating-text">4.9 · 175 ulasan</span>
+          <div class="detail-produk">
+            <span class="kategori-produk">Keripik</span>
+            <h3 class="nama-produk"><a href="detail-produk.html?id=6">Keripik Kentang Balado</a></h3>
+            <div class="bintang-produk">
+              <span class="bintang">★</span>
+              <span class="teks-ulasan">4.9 · 175 ulasan</span>
             </div>
-            <div class="card-price">
-              <span class="current-price">Rp 20.000</span>
-              <span class="discount-price">Rp 27.000</span>
+            <div class="harga-produk">
+              <span class="harga-sekarang">Rp 20.000</span>
+              <span class="harga-coret">Rp 27.000</span>
             </div>
-            <button class="btn btn-add-cart" data-id="6">+ Keranjang</button>
+            <button class="tombol-beli" data-id="6">+ Keranjang</button>
           </div>
         </article>
 
-        <!-- Card 5 -->
-        <article class="product-card" data-category="Biskuit" data-price="15000" data-name="Biskuit Susu Krim">
-          <div class="card-thumb">
+        <!-- Kartu 5 -->
+        <article class="kartu-produk" data-category="Biskuit" data-price="15000" data-name="Biskuit Susu Krim">
+          <div class="gambar-produk">
             <a href="detail-produk.html?id=9">
               <img src="../assets/images/Perfect Lattice Cream Shortbread Sandwich Cookies - A Classic Sweet Treat.jpg" alt="Biskuit Susu Krim">
             </a>
-            <button class="wishlist-btn" aria-label="Tambah ke favorit" title="Tambah favorit">🤍</button>
+            <button type="button" class="tombol-suka">🤍</button>
           </div>
-          <div class="card-body">
-            <span class="card-category">Biskuit</span>
-            <h3 class="card-title"><a href="detail-produk.html?id=9">Biskuit Susu Krim</a></h3>
-            <div class="card-rating">
-              <span class="star">★</span>
-              <span class="rating-text">4.8 · 102 ulasan</span>
+          <div class="detail-produk">
+            <span class="kategori-produk">Biskuit</span>
+            <h3 class="nama-produk"><a href="detail-produk.html?id=9">Biskuit Susu Krim</a></h3>
+            <div class="bintang-produk">
+              <span class="bintang">★</span>
+              <span class="teks-ulasan">4.8 · 102 ulasan</span>
             </div>
-            <div class="card-price">
-              <span class="current-price">Rp 15.000</span>
-              <span class="discount-price">Rp 21.000</span>
+            <div class="harga-produk">
+              <span class="harga-sekarang">Rp 15.000</span>
+              <span class="harga-coret">Rp 21.000</span>
             </div>
-            <button class="btn btn-add-cart" data-id="9">+ Keranjang</button>
+            <button class="tombol-beli" data-id="9">+ Keranjang</button>
           </div>
         </article>
 
-        <!-- Card 6 -->
-        <article class="product-card" data-category="Wafer" data-price="14000" data-name="Wafer Coklat Lumer">
-          <div class="card-thumb">
+        <!-- Kartu 6 -->
+        <article class="kartu-produk" data-category="Wafer" data-price="14000" data-name="Wafer Coklat Lumer">
+          <div class="gambar-produk">
             <a href="detail-produk.html?id=13">
               <img src="../assets/images/download (8).jpg" alt="Wafer Coklat Lumer">
             </a>
-            <button class="wishlist-btn" aria-label="Tambah ke favorit" title="Tambah favorit">🤍</button>
+            <button type="button" class="tombol-suka">🤍</button>
           </div>
-          <div class="card-body">
-            <span class="card-category">Wafer</span>
-            <h3 class="card-title"><a href="detail-produk.html?id=13">Wafer Coklat Lumer</a></h3>
-            <div class="card-rating">
-              <span class="star">★</span>
-              <span class="rating-text">4.9 · 188 ulasan</span>
+          <div class="detail-produk">
+            <span class="kategori-produk">Wafer</span>
+            <h3 class="nama-produk"><a href="detail-produk.html?id=13">Wafer Coklat Lumer</a></h3>
+            <div class="bintang-produk">
+              <span class="bintang">★</span>
+              <span class="teks-ulasan">4.9 · 188 ulasan</span>
             </div>
-            <div class="card-price">
-              <span class="current-price">Rp 14.000</span>
-              <span class="discount-price">Rp 19.000</span>
+            <div class="harga-produk">
+              <span class="harga-sekarang">Rp 14.000</span>
+              <span class="harga-coret">Rp 19.000</span>
             </div>
-            <button class="btn btn-add-cart" data-id="13">+ Keranjang</button>
+            <button class="tombol-beli" data-id="13">+ Keranjang</button>
           </div>
         </article>
 
       </div>
 
-      <!-- Pagination -->
-      <nav class="pagination" aria-label="Navigasi Halaman Produk">
-        <button class="page-btn prev-btn" aria-label="Halaman Sebelumnya">←</button>
-        <button class="page-btn page-num active">1</button>
-        <button class="page-btn page-num">2</button>
-        <button class="page-btn page-num">3</button>
-        <span class="page-dots">…</span>
-        <button class="page-btn next-btn" aria-label="Halaman Selanjutnya">→</button>
+      <!-- Penomoran Halaman (Pagination) -->
+      <nav class="halaman-navigasi">
+        <button type="button" class="tombol-nomor">←</button>
+        <button type="button" class="tombol-nomor aktif">1</button>
+        <button type="button" class="tombol-nomor">2</button>
+        <button type="button" class="tombol-nomor">3</button>
+        <span class="titik-tiga">…</span>
+        <button type="button" class="tombol-nomor">→</button>
       </nav>
     </section>
 
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer-content">
+  <!-- Bagian Bawah (Footer) -->
+  <footer class="bagian-bawah">
+    <div class="pembungkus konten-bawah">
       
-      <!-- Brand column -->
-      <div class="footer-col brand-col">
-        <a href="index-landingpage.html" class="footer-logo" style="text-decoration:none;display:inline-block;">SnackJoy</a>
-        <p class="footer-desc">Toko camilan online yang menyediakan snack berkualitas dengan harga terjangkau. Dikirim ke seluruh Indonesia.</p>
+      <!-- Kolom Merek -->
+      <div class="kolom-bawah">
+        <a href="index-landingpage.html" class="logo-bawah">SnackJoy</a>
+        <p class="deskripsi-bawah">Toko camilan online yang menyediakan snack berkualitas dengan harga terjangkau. Dikirim ke seluruh Indonesia.</p>
       </div>
 
-      <!-- Navigasi column -->
-      <div class="footer-col nav-col">
+      <!-- Kolom Menu -->
+      <div class="kolom-bawah">
         <h5>Navigasi</h5>
-        <ul class="footer-links">
+        <ul class="daftar-tautan">
           <li><a href="index-landingpage.html">Beranda</a></li>
           <li><a href="katalog.html">Katalog</a></li>
           <li><a href="produk.html">Produk</a></li>
@@ -287,34 +285,34 @@
         </ul>
       </div>
 
-      <!-- Hubungi Kami column -->
-      <div class="footer-col contact-col">
+      <!-- Kolom Kontak -->
+      <div class="kolom-bawah">
         <h5>Hubungi Kami</h5>
-        <ul class="contact-list">
+        <ul class="daftar-kontak">
           <li>
-            <span class="contact-icon">📧</span>
-            <div class="contact-info">
+            <span class="ikon-kontak">📧</span>
+            <div class="info-kontak">
               <strong>Email</strong>
               <span>hello@snackjoy.id</span>
             </div>
           </li>
           <li>
-            <span class="contact-icon">📞</span>
-            <div class="contact-info">
+            <span class="ikon-kontak">📞</span>
+            <div class="info-kontak">
               <strong>Telepon</strong>
               <span>0888-8888-8888</span>
             </div>
           </li>
           <li>
-            <span class="contact-icon">💬</span>
-            <div class="contact-info">
+            <span class="ikon-kontak">💬</span>
+            <div class="info-kontak">
               <strong>WhatsApp</strong>
               <span>0888-8888-8888</span>
             </div>
           </li>
           <li>
-            <span class="contact-icon">📍</span>
-            <div class="contact-info">
+            <span class="ikon-kontak">📍</span>
+            <div class="info-kontak">
               <strong>Alamat</strong>
               <span>Jl. Tanimbar No.22, Kasin, Kec. Klojen, Kota Malang, Jawa Timur 65117</span>
             </div>
@@ -324,9 +322,9 @@
 
     </div>
 
-    <!-- Footer Bottom Bar -->
-    <div class="footer-bottom">
-      <div class="container bottom-inner">
+    <!-- Teks Bawah Sendiri -->
+    <div class="bawah-sendiri">
+      <div class="pembungkus teks-bawah">
         <p>© 2025 SnackJoy. Seluruh hak cipta dilindungi.</p>
         <p>Dibuat dengan 🧡 di Indonesia</p>
       </div>

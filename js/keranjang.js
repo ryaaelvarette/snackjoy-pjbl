@@ -71,22 +71,22 @@ document.addEventListener("DOMContentLoaded", function () {
         ? ' <s>' + formatRupiah(item.oldPrice) + '</s>'
         : "";
 
-      html += '<div class="cart-item" data-id="' + item.id + '">' +
-        '<div class="item-thumb">' +
+      html += '<div class="baris-barang cart-item" data-id="' + item.id + '">' +
+        '<div class="gambar-barang item-thumb">' +
           '<a href="detail-produk.html?id=' + item.id + '"><img src="' + item.image + '" alt="' + item.name + '"></a>' +
         '</div>' +
-        '<div class="item-details">' +
-          '<span class="item-cat">' + item.category + '</span>' +
-          '<h3 class="item-name"><a href="detail-produk.html?id=' + item.id + '">' + item.name + '</a></h3>' +
-          '<div class="item-price">' + formatRupiah(item.price) + oldPriceHtml + '</div>' +
+        '<div class="detail-barang item-details">' +
+          '<span class="kategori-barang item-cat">' + item.category + '</span>' +
+          '<h3 class="nama-barang item-name"><a href="detail-produk.html?id=' + item.id + '">' + item.name + '</a></h3>' +
+          '<div class="harga-barang item-price">' + formatRupiah(item.price) + oldPriceHtml + '</div>' +
         '</div>' +
-        '<div class="item-actions">' +
-          '<div class="qty-control">' +
-            '<button class="qty-btn btn-minus" data-id="' + item.id + '">−</button>' +
-            '<span class="qty-number">' + item.qty + '</span>' +
-            '<button class="qty-btn btn-plus" data-id="' + item.id + '">+</button>' +
+        '<div class="aksi-barang item-actions">' +
+          '<div class="pengatur-jumlah qty-control">' +
+            '<button class="tombol-jumlah qty-btn btn-minus" data-id="' + item.id + '">−</button>' +
+            '<span class="angka-jumlah qty-number">' + item.qty + '</span>' +
+            '<button class="tombol-jumlah qty-btn btn-plus" data-id="' + item.id + '">+</button>' +
           '</div>' +
-          '<button class="btn-delete" data-id="' + item.id + '" title="Hapus camilan">🗑️</button>' +
+          '<button class="tombol-hapus-item btn-delete" data-id="' + item.id + '" title="Hapus camilan">🗑️</button>' +
         '</div>' +
       '</div>';
     }

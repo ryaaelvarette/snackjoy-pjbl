@@ -1,52 +1,53 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SnackJoy - Masuk ke Akun</title>
-<link rel="stylesheet" href="../css/login.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SnackJoy - Masuk ke Akun</title>
+  <link rel="stylesheet" href="../css/login.css">
 </head>
 <body>
-  <main class="page">
-    <section class="left">
-      <a href="index-landingpage.html" class="logo" style="text-decoration:none;">SnackJoy</a>
-      <div class="hero">
+
+  <main class="halaman-masuk">
+    <!-- Sisi Kiri: Banner Promosi -->
+    <section class="sisi-kiri">
+      <a href="index-landingpage.html" class="logo-masuk">SnackJoy</a>
+      <div class="isi-sapaan">
         <h1>Selamat Datang Kembali! 👋</h1>
         <p>Masuk untuk lanjut belanja camilan favoritmu, cek pesanan, dan dapat promo eksklusif member.</p>
       </div>
-      <div class="circle"></div>
+      <div class="lingkaran-hiasan"></div>
     </section>
 
-    <section class="right">
-      <form class="form" id="loginForm">
+    <!-- Sisi Kanan: Formulir Masuk -->
+    <section class="sisi-kanan">
+      <form class="formulir-masuk" id="loginForm">
         <h2>Masuk ke Akun</h2>
-        <p class="subtitle">Belum punya akun? <a href="daftar.html">Daftar gratis</a></p>
+        <p class="subjudul-masuk">Belum punya akun? <a href="daftar.html">Daftar gratis</a></p>
 
-        <div class="field">
+        <div class="baris-input">
           <label for="email">Alamat Email</label>
-          <input id="email" type="email" value="aryaardyomo02@gmail.com" autocomplete="email" required>
+          <input id="email" type="email" value="aryaardyomo02@gmail.com" placeholder="nama@email.com" required>
         </div>
 
-        <div class="field">
+        <div class="baris-input">
           <label for="password">Password</label>
-          <input id="password" type="password" value="aryaaluvpjbl2026" autocomplete="current-password" required>
+          <input id="password" type="password" value="aryaaluvpjbl2026" placeholder="Masukkan password" required>
         </div>
 
-        <div class="row">
-          <label class="remember">
+        <div class="baris-opsi">
+          <label class="ingat-saya">
             <input type="checkbox" checked>
-            <span class="box">
-              <svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3l2.4 2.4 4.6-5"/></svg>
-            </span>
+            <span class="kotak-centang">✓</span>
             Ingat saya
           </label>
-          <a href="#" class="forgot">Lupa kata sandi?</a>
+          <a href="#" class="lupa-sandi">Lupa kata sandi?</a>
         </div>
 
-        <button type="submit" class="btn">Masuk</button>
+        <button type="submit" class="tombol-masuk">Masuk</button>
 
-        <p class="register">Belum punya Akun? <a href="daftar.html" style="color:var(--link);font-weight:700;text-decoration:none;">Daftar</a></p>
-        <p class="terms">Dengan masuk, kamu menyetujui <a href="#">Syarat &amp; Ketentuan</a> kami.</p>
+        <p class="teks-daftar">Belum punya Akun? <a href="daftar.html">Daftar</a></p>
+        <p class="teks-ketentuan">Dengan masuk, kamu menyetujui <a href="#">Syarat &amp; Ketentuan</a> kami.</p>
       </form>
     </section>
   </main>

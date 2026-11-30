@@ -94,7 +94,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (variantsContainer && currentProduct.variants) {
     var htmlV = "";
     for (i = 0; i < currentProduct.variants.length; i++) {
-      htmlV += '<button class="chip' + (i === 0 ? " selected" : "") + '">' + currentProduct.variants[i] + '</button>';
+      htmlV += '<button class="tombol-pilihan chip' + (i === 0 ? " selected" : "") + '">' + currentProduct.variants[i] + '</button>';
     }
     variantsContainer.innerHTML = htmlV;
   }
@@ -104,7 +104,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (sizesContainer && currentProduct.sizes) {
     var htmlS = "";
     for (i = 0; i < currentProduct.sizes.length; i++) {
-      htmlS += '<button class="chip' + (i === 0 ? " selected" : "") + '">' + currentProduct.sizes[i] + '</button>';
+      htmlS += '<button class="tombol-pilihan chip' + (i === 0 ? " selected" : "") + '">' + currentProduct.sizes[i] + '</button>';
     }
     sizesContainer.innerHTML = htmlS;
   }
@@ -142,30 +142,34 @@ document.addEventListener("DOMContentLoaded", function () {
 
     var thumbHtml = "";
     for (j = 0; j < fullGallery.length; j++) {
-      thumbHtml += '<button class="thumb' + (j === 0 ? " active" : "") + '" type="button">' +
+      thumbHtml += '<button class="kotak-gambar-kecil thumb' + (j === 0 ? " active aktif" : "") + '" type="button">' +
         '<img src="' + fullGallery[j] + '" alt="' + currentProduct.name + ' ' + (j + 1) + '">' +
       '</button>';
     }
     thumbsCont.innerHTML = thumbHtml;
 
     // Klik thumbnail → ganti gambar utama
-    var thumbImgs = thumbsCont.querySelectorAll(".thumb img");
+    var thumbImgs = thumbsCont.querySelectorAll(".kotak-gambar-kecil img, .thumb img");
     for (j = 0; j < thumbImgs.length; j++) {
       thumbImgs[j].addEventListener("click", function () {
         if (mainImgEl) mainImgEl.src = this.src;
-        var allThumbs = thumbsCont.querySelectorAll(".thumb");
+        var allThumbs = thumbsCont.querySelectorAll(".kotak-gambar-kecil, .thumb");
         var k;
         for (k = 0; k < allThumbs.length; k++) {
           allThumbs[k].classList.remove("active");
+          allThumbs[k].classList.remove("aktif");
         }
         var parentThumb = this.parentElement;
-        if (parentThumb) parentThumb.classList.add("active");
+        if (parentThumb) {
+          parentThumb.classList.add("active");
+          parentThumb.classList.add("aktif");
+        }
       });
     }
   }
 
   // === Wishlist Toggle ===
-  var wishBtn = document.querySelector(".wish");
+  var wishBtn = document.querySelector(".tombol-suka, .wish");
   if (wishBtn) {
     wishBtn.addEventListener("click", function (e) {
       e.preventDefault();
@@ -175,15 +179,17 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // === Tabs Deskripsi & Ulasan ===
-  var tabs = document.querySelectorAll(".tabs .tab");
+  var tabs = document.querySelectorAll(".tombol-tab, .tab");
   for (i = 0; i < tabs.length; i++) {
     tabs[i].addEventListener("click", function () {
-      var allTabs = document.querySelectorAll(".tabs .tab");
+      var allTabs = document.querySelectorAll(".tombol-tab, .tab");
       var j;
       for (j = 0; j < allTabs.length; j++) {
         allTabs[j].classList.remove("active");
+        allTabs[j].classList.remove("aktif");
       }
       this.classList.add("active");
+      this.classList.add("aktif");
       if (this.textContent.indexOf("Ulasan") !== -1) {
         window.location.href = "ulasan.html";
       }

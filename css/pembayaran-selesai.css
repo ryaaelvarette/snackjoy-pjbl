@@ -1,19 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
-:root {
-  --orange: #f5a623;
-  --orange-dark: #e8820c;
-  --cream: #fdf3e6;
-  --brown: #2b1d14;
-  --text: #2b2b2b;
-  --muted: #8a8a8a;
-  --line: #eadfce;
-  --green: #22a45d;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-}
-
+/* 1. Pengaturan Dasar */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -21,12 +8,16 @@
 }
 
 body {
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  color: var(--text);
-  background: var(--cream);
-  min-height: 100vh;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: #2b2b2b;
+  background-color: #fdf3e6;
+  font-size: 14px;
+  line-height: 1.5;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
 }
 
 a {
@@ -34,148 +25,144 @@ a {
   text-decoration: none;
 }
 
-.container {
+.pembungkus {
   width: 100%;
-  max-width: 760px;
-  margin: 40px auto 60px;
-  padding: 0 20px;
+  max-width: 600px;
+  margin: 0 auto;
 }
 
-/* Success Card */
-.success-card {
-  background: #fff;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
-  box-shadow: 0 8px 30px rgba(43, 29, 20, 0.08);
-  padding: 40px;
+/* 2. Kartu Sukses */
+.kartu-sukses {
+  background-color: #ffffff;
+  border: 1px solid #eadfce;
+  border-radius: 20px;
+  padding: 40px 32px;
   text-align: center;
+  box-shadow: 0 10px 30px rgba(43, 29, 20, 0.08);
 }
 
-.success-badge {
-  width: 72px;
-  height: 72px;
+.lingkaran-centang {
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
-  background: #def7ec;
-  color: var(--green);
-  font-size: 36px;
+  background-color: #dcfce7;
+  color: #15803d;
+  font-size: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 20px;
-  box-shadow: 0 4px 14px rgba(34, 164, 93, 0.2);
 }
 
-.success-card h1 {
-  font-size: 26px;
+.kartu-sukses h1 {
+  font-size: 22px;
   font-weight: 800;
-  color: var(--brown);
+  color: #2b1d14;
   margin-bottom: 8px;
 }
 
-.success-card p.lead {
-  color: var(--muted);
-  font-size: 15px;
-  margin-bottom: 28px;
+.teks-pengantar {
+  font-size: 13.5px;
+  color: #8a8a8a;
+  margin-bottom: 24px;
+  line-height: 1.6;
 }
 
-/* Receipt Details Box */
-.receipt-box {
-  background: #faf6f0;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  padding: 24px;
+/* 3. Kotak Bukti / Struk */
+.kotak-struk {
+  background-color: #faf6f0;
+  border: 1px solid #eadfce;
+  border-radius: 14px;
+  padding: 20px;
   text-align: left;
   margin-bottom: 28px;
 }
 
-.receipt-row {
+.baris-struk {
   display: flex;
   justify-content: space-between;
   padding: 8px 0;
   font-size: 13px;
-  border-bottom: 1px solid rgba(0,0,0,0.05);
+  border-bottom: 1px dashed #eadfce;
 }
 
-.receipt-row:last-child {
+.baris-struk:last-child {
   border-bottom: none;
 }
 
-.receipt-row span.label {
-  color: var(--muted);
+.label-struk {
+  color: #8a8a8a;
 }
 
-.receipt-row span.value {
+.nilai-struk {
   font-weight: 700;
-  color: var(--brown);
+  color: #2b1d14;
   text-align: right;
 }
 
-.receipt-row.highlight {
-  border-top: 1.5px dashed var(--line);
-  padding-top: 14px;
-  margin-top: 6px;
-  font-size: 16px;
-}
-
-.receipt-row.highlight span.value {
-  color: var(--orange-dark);
-  font-size: 18px;
-}
-
-/* Item breakdown */
-.item-breakdown {
-  margin: 14px 0 6px;
+.rincian-barang {
+  margin: 10px 0;
   padding: 10px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border-top: 1px dashed #eadfce;
+  border-bottom: 1px dashed #eadfce;
 }
 
-.item-line {
+.baris-barang {
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
-  padding: 4px 0;
-  color: #555;
+  font-size: 12.5px;
+  color: #555555;
+  padding: 3px 0;
 }
 
-/* Action Buttons */
-.success-actions {
-  display: flex;
-  gap: 14px;
-  justify-content: center;
+.baris-struk.sorotan {
+  border-bottom: none;
+  padding-top: 12px;
+  font-size: 15px;
 }
 
-@media (max-width: 500px) {
-  .success-actions {
-    flex-direction: column;
-  }
-}
-
-.btn-primary {
-  padding: 12px 28px;
-  background: var(--orange);
-  color: #fff;
+.baris-struk.sorotan .label-struk {
   font-weight: 800;
-  border-radius: var(--radius-sm);
-  transition: background 0.2s;
-  display: inline-block;
+  color: #2b1d14;
 }
 
-.btn-primary:hover {
-  background: var(--orange-dark);
+.baris-struk.sorotan .nilai-struk {
+  font-size: 18px;
+  font-weight: 800;
+  color: #e8820c;
 }
 
-.btn-outline {
-  padding: 12px 28px;
-  border: 1px solid var(--line);
-  background: #fff;
-  color: var(--brown);
+/* 4. Tombol Tindakan */
+.tombol-aksi {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tombol-primer {
+  display: block;
+  padding: 12px 0;
+  background-color: #f5a623;
+  color: #ffffff;
   font-weight: 700;
-  border-radius: var(--radius-sm);
-  transition: all 0.2s;
-  display: inline-block;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(245, 166, 35, 0.4);
 }
 
-.btn-outline:hover {
-  background: #faf6f0;
+.tombol-primer:hover {
+  background-color: #e8820c;
+}
+
+.tombol-garis {
+  display: block;
+  padding: 11px 0;
+  background-color: #ffffff;
+  border: 1px solid #eadfce;
+  color: #2b1d14;
+  font-weight: 700;
+  border-radius: 10px;
+}
+
+.tombol-garis:hover {
+  background-color: #faf6f0;
 }

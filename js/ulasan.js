@@ -149,36 +149,36 @@ document.addEventListener("DOMContentLoaded", function () {
       for (j = r.rating; j < 5; j++) stars += "☆";
 
       var verifiedHtml = r.verified
-        ? '<span class="verified-tag">✓ Pembeli Terverifikasi</span>'
+        ? '<span class="tanda-terverifikasi verified-tag">✓ Pembeli Terverifikasi</span>'
         : "";
 
       var photoHtml = "";
       if (r.hasPhoto && r.photo) {
-        photoHtml = '<div class="review-photos">' +
-          '<div class="review-photo-item">' +
+        photoHtml = '<div class="foto-lampiran review-photos">' +
+          '<div class="kotak-foto-lampiran review-photo-item">' +
             '<img src="' + r.photo + '" alt="Foto Ulasan">' +
           '</div>' +
         '</div>';
       }
 
-      html += '<article class="review-card" data-id="' + r.id + '">' +
-        '<div class="review-card-header">' +
-          '<div class="reviewer-profile">' +
-            '<div class="reviewer-avatar">' + initial + '</div>' +
-            '<div class="reviewer-info">' +
+      html += '<article class="kartu-ulasan review-card" data-id="' + r.id + '">' +
+        '<div class="kepala-kartu-ulasan review-card-header">' +
+          '<div class="profil-pengulas reviewer-profile">' +
+            '<div class="foto-pengulas reviewer-avatar">' + initial + '</div>' +
+            '<div class="info-pengulas reviewer-info">' +
               '<strong>' + r.name + ' ' + verifiedHtml + '</strong>' +
-              '<span class="review-date">' + r.date + '</span>' +
+              '<span class="tanggal-ulasan review-date">' + r.date + '</span>' +
             '</div>' +
           '</div>' +
         '</div>' +
-        '<div class="review-stars-row">' +
-          '<div class="stars">' + stars + '</div>' +
-          '<span class="review-variant">Varian: ' + (r.variant || "Original (350g)") + '</span>' +
+        '<div class="baris-bintang-ulasan review-stars-row">' +
+          '<div class="bintang-kuning stars">' + stars + '</div>' +
+          '<span class="varian-diulas review-variant">Varian: ' + (r.variant || "Original (350g)") + '</span>' +
         '</div>' +
-        '<p class="review-body">' + r.text + '</p>' +
+        '<p class="teks-ulasan review-body">' + r.text + '</p>' +
         photoHtml +
-        '<div class="review-card-footer">' +
-          '<button class="btn-helpful" data-id="' + r.id + '">👍 Membantu (' + (r.helpful || 0) + ')</button>' +
+        '<div class="kaki-kartu-ulasan review-card-footer">' +
+          '<button class="tombol-membantu btn-helpful" data-id="' + r.id + '">👍 Membantu (' + (r.helpful || 0) + ')</button>' +
           '<span>Apakah ulasan ini bermanfaat untukmu?</span>' +
         '</div>' +
       '</article>';

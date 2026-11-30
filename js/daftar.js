@@ -5,7 +5,7 @@
 
 document.addEventListener("DOMContentLoaded", function () {
   var registerForm = document.getElementById("registerForm");
-  var toggleButtons = document.querySelectorAll(".toggle-password");
+  var toggleButtons = document.querySelectorAll(".tombol-intip-sandi, .toggle-password");
   var i;
 
   // Toggle visibilitas password

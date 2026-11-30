@@ -4,8 +4,8 @@
 // =====================================================
 
 document.addEventListener("DOMContentLoaded", function () {
-  var tabBtns   = document.querySelectorAll(".tab-btn");
-  var orderRows = document.querySelectorAll(".admin-table tbody tr");
+  var tabBtns   = document.querySelectorAll(".tombol-tab, .tab-btn");
+  var orderRows = document.querySelectorAll(".tabel-admin tbody tr, .admin-table tbody tr");
   var i;
 
   // Filter tab status pesanan
@@ -13,8 +13,10 @@ document.addEventListener("DOMContentLoaded", function () {
     tabBtns[i].addEventListener("click", function () {
       var j;
       for (j = 0; j < tabBtns.length; j++) {
+        tabBtns[j].classList.remove("aktif");
         tabBtns[j].classList.remove("active");
       }
+      this.classList.add("aktif");
       this.classList.add("active");
 
       var status = this.getAttribute("data-status");
@@ -40,7 +42,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // Tombol aksi baris: redirect ke detail pesanan
-  var actionBtns = document.querySelectorAll(".btn-action");
+  var actionBtns = document.querySelectorAll(".tombol-aksi, .btn-action");
   for (i = 0; i < actionBtns.length; i++) {
     actionBtns[i].addEventListener("click", function () {
       var row = findParentTr(this);

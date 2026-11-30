@@ -1,20 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
-:root {
-  --orange: #f5a623;
-  --orange-dark: #e8820c;
-  --cream: #fdf3e6;
-  --brown: #2b1d14;
-  --text: #2b2b2b;
-  --muted: #8a8a8a;
-  --line: #eadfce;
-  --white: #ffffff;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --shadow: 0 4px 16px rgba(43, 29, 20, 0.06);
-}
-
+/* 1. Pengaturan Dasar */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -22,9 +8,9 @@
 }
 
 body {
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  color: var(--text);
-  background: var(--cream);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: #2b2b2b;
+  background-color: #fdf3e6;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -38,286 +24,289 @@ button {
   font-family: inherit;
   cursor: pointer;
   border: none;
-  background: transparent;
 }
 
-.container {
+.pembungkus {
   width: 100%;
-  max-width: 1000px;
+  max-width: 900px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 20px;
 }
 
-/* Navbar */
-.navbar {
-  background: #fff;
-  border-bottom: 1px solid var(--line);
+/* 2. Menu Atas */
+.menu-atas {
+  background-color: #ffffff;
+  border-bottom: 1px solid #eadfce;
   position: sticky;
   top: 0;
   z-index: 100;
 }
 
-.nav-container {
+.isi-menu-atas {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 70px;
+  height: 64px;
 }
 
-.logo {
-  font-size: 22px;
+.logo-toko {
+  font-size: 20px;
   font-weight: 800;
-  color: var(--orange-dark);
+  color: #e8820c;
 }
 
-.nav-links {
+.link-menu {
   display: flex;
-  gap: 28px;
-  font-size: 14px;
+  gap: 24px;
+  font-size: 13.5px;
   font-weight: 600;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
-  color: var(--orange-dark);
+.link-menu a:hover,
+.link-menu a.aktif {
+  color: #e8820c;
 }
 
-.icon-btn {
+.aksi-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tombol-ikon {
+  position: relative;
   width: 38px;
   height: 38px;
+  border: 1px solid #eadfce;
   border-radius: 50%;
-  background: #faf6f0;
+  background-color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
-  position: relative;
+  font-size: 15px;
 }
 
-.badge {
+.angka-keranjang {
   position: absolute;
   top: -4px;
   right: -4px;
-  background: var(--orange-dark);
-  color: #fff;
-  font-size: 11px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background-color: #e5484d;
+  color: #ffffff;
+  font-size: 10px;
   font-weight: 700;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Header */
-.page-header {
+/* 3. Judul Halaman */
+.kepala-halaman {
   margin: 32px 0 20px;
 }
 
-.page-header h1 {
-  font-size: 26px;
+.kepala-halaman h1 {
+  font-size: 24px;
   font-weight: 800;
-  color: var(--brown);
-  margin-bottom: 4px;
+  color: #2b1d14;
 }
 
-.page-header p {
-  color: var(--muted);
-  font-size: 14px;
+.kepala-halaman p {
+  font-size: 13px;
+  color: #8a8a8a;
+  margin-top: 4px;
 }
 
-/* Tab Status */
-.status-tabs {
+/* 4. Tab Status */
+.daftar-tab-status {
   display: flex;
   gap: 10px;
   margin-bottom: 24px;
   overflow-x: auto;
-  padding-bottom: 4px;
 }
 
-.status-tab {
-  padding: 9px 20px;
-  border-radius: 9999px;
-  border: 1px solid var(--line);
-  background: #fff;
-  font-weight: 600;
+.tombol-tab-status {
+  padding: 8px 18px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  border: 1px solid #eadfce;
   font-size: 13px;
-  color: #555;
-  transition: all 0.2s;
+  font-weight: 600;
+  color: #555555;
   white-space: nowrap;
 }
 
-.status-tab.active,
-.status-tab:hover {
-  background: var(--orange);
-  color: #fff;
-  border-color: var(--orange);
+.tombol-tab-status.aktif,
+.tombol-tab-status.active {
+  background-color: #f5a623;
+  color: #2b1d14;
+  border-color: #f5a623;
+  font-weight: 700;
 }
 
-/* Orders List */
-.orders-list {
+/* 5. Kartu Pesanan */
+.daftar-pesanan {
   display: flex;
   flex-direction: column;
   gap: 20px;
   margin-bottom: 60px;
 }
 
-.order-card {
-  background: #fff;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
-  padding: 24px;
-  box-shadow: var(--shadow);
-  transition: transform 0.2s;
+.kartu-pesanan {
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #eadfce;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(43, 29, 20, 0.04);
 }
 
-.order-card-header {
+.kepala-pesanan {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
   padding-bottom: 14px;
-  margin-bottom: 16px;
+  border-bottom: 1px solid #eadfce;
 }
 
-.order-meta-info {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.info-pesanan {
   font-size: 13px;
 }
 
-.order-id {
+.id-pesanan {
   font-weight: 800;
-  color: var(--brown);
+  color: #2b1d14;
 }
 
-.order-date {
-  color: var(--muted);
+.tanggal-pesanan {
+  color: #8a8a8a;
+  margin-left: 6px;
 }
 
-/* Status Pill */
-.order-status {
+.lencana-status {
   padding: 4px 12px;
-  border-radius: 9999px;
-  font-size: 12px;
+  border-radius: 999px;
+  font-size: 11px;
   font-weight: 700;
+  background-color: #fef3c7;
+  color: #b45309;
 }
 
-.order-status.selesai {
-  background: #def7ec;
-  color: #03543f;
+.lencana-status.selesai {
+  background-color: #dcfce7;
+  color: #15803d;
 }
 
-.order-status.diproses {
-  background: #fff3d6;
-  color: #b7791f;
+.lencana-status.dikirim {
+  background-color: #e0e7ff;
+  color: #4338ca;
 }
 
-.order-status.dikirim {
-  background: #e1effe;
-  color: #1e429f;
-}
-
-/* Item preview inside card */
-.order-items-preview {
+.isi-pesanan {
+  padding: 14px 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 18px;
+  gap: 12px;
 }
 
-.preview-item {
+.baris-barang {
   display: flex;
   align-items: center;
   gap: 14px;
 }
 
-.preview-thumb {
-  width: 52px;
-  height: 52px;
-  background: #faf4ed;
-  border-radius: var(--radius-sm);
+.gambar-barang {
+  width: 50px;
+  height: 50px;
+  background-color: #faf4ed;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.preview-thumb img {
+.gambar-barang img {
   width: 80%;
   height: 80%;
   object-fit: contain;
 }
 
-.preview-info {
+.detail-barang {
   flex: 1;
 }
 
-.preview-name {
+.nama-barang {
+  font-size: 13px;
   font-weight: 700;
-  font-size: 14px;
-  color: var(--brown);
+  color: #2b1d14;
 }
 
-.preview-qty {
-  font-size: 12px;
-  color: var(--muted);
+.jumlah-barang {
+  font-size: 11.5px;
+  color: #8a8a8a;
 }
 
-.preview-price {
+.harga-barang {
   font-weight: 700;
-  color: var(--brown);
+  font-size: 13px;
+  color: #2b1d14;
 }
 
-/* Footer card */
-.order-card-footer {
+.kaki-pesanan {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  border-top: 1px solid var(--line);
-  padding-top: 16px;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid #eadfce;
 }
 
-.total-label {
-  font-size: 12px;
-  color: var(--muted);
+.label-total {
+  font-size: 11px;
+  color: #8a8a8a;
 }
 
-.total-amount {
+.nilai-total {
   font-size: 16px;
   font-weight: 800;
-  color: var(--brown);
+  color: #e8820c;
 }
 
-.order-card-actions {
+.aksi-pesanan {
   display: flex;
   gap: 10px;
 }
 
-.btn-reorder {
-  padding: 8px 18px;
-  background: var(--orange);
-  color: #fff;
+.tombol-detail {
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  border: 1px solid #eadfce;
   font-weight: 700;
-  font-size: 13px;
-  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: #2b1d14;
 }
 
-.btn-detail {
-  padding: 8px 18px;
-  border: 1px solid var(--line);
-  color: var(--brown);
-  font-weight: 600;
-  font-size: 13px;
-  border-radius: var(--radius-sm);
+.tombol-beli-lagi {
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: #f5a623;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 12px;
 }
 
-/* Empty State */
-.empty-orders {
+.tombol-beli-lagi:hover {
+  background-color: #e8820c;
+}
+
+/* 6. Pesanan Kosong */
+.pesanan-kosong {
+  background-color: #ffffff;
+  border: 1px solid #eadfce;
+  border-radius: 16px;
+  padding: 48px 24px;
   text-align: center;
-  padding: 60px 20px;
-  background: #fff;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
+  margin-bottom: 40px;
 }

@@ -8,88 +8,88 @@
 </head>
 <body>
 
-  <!-- Top Navbar -->
-  <header class="navbar">
-    <div class="container nav-container">
-      <a href="index-landingpage.html" class="logo">SnackJoy</a>
+  <!-- Menu Atas -->
+  <header class="menu-atas navbar">
+    <div class="pembungkus isi-menu-atas nav-container">
+      <a href="index-landingpage.html" class="logo-toko logo">SnackJoy</a>
 
-      <nav class="nav-links">
+      <nav class="link-menu nav-links">
         <a href="index-landingpage.html">Beranda</a>
         <a href="katalog.html">Katalog</a>
         <a href="produk.html">Produk</a>
         <a href="riwayat-pesanan.html">Riwayat Pesanan</a>
       </nav>
 
-      <div class="nav-actions">
-        <a href="keranjang.html" class="icon-btn" aria-label="Keranjang">
+      <div class="aksi-menu nav-actions">
+        <a href="keranjang.html" class="tombol-ikon icon-btn">
           <span>🛒</span>
-          <span class="badge" id="cartBadge">0</span>
+          <span class="angka-keranjang badge" id="cartBadge">0</span>
         </a>
-        <a href="login.html" class="icon-btn" aria-label="Profil Akun">
+        <a href="login.html" class="tombol-ikon icon-btn">
           <span>👤</span>
         </a>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Page Header -->
-    <div class="page-title">
+  <main class="pembungkus container">
+    <!-- Judul Halaman -->
+    <div class="judul-halaman page-title">
       <h1>Keranjang Belanja</h1>
       <p>Periksa kembali daftar camilan lezat yang ingin kamu pesan</p>
     </div>
 
-    <!-- Empty State -->
-    <div id="emptyState" class="empty-cart" style="display:none;">
-      <div class="empty-cart-icon">🛒</div>
+    <!-- Keadaan Kosong -->
+    <div id="emptyState" class="keranjang-kosong empty-cart" style="display:none;">
+      <div class="ikon-kosong empty-cart-icon">🛒</div>
       <h3>Keranjang Belanja Masih Kosong</h3>
       <p>Yuk, cari camilan favoritmu di katalog SnackJoy sekarang!</p>
-      <a href="katalog.html" class="btn-shop">Jelajahi Produk Sekarang →</a>
+      <a href="katalog.html" class="tombol-belanja btn-shop">Jelajahi Produk Sekarang →</a>
     </div>
 
-    <!-- Layout Cart + Summary -->
-    <div class="cart-layout" id="cartContent">
+    <!-- Tata Letak Keranjang & Ringkasan -->
+    <div class="tata-letak-keranjang cart-layout" id="cartContent">
       <!-- Kolom Kiri: Daftar Produk -->
-      <section class="cart-box">
-        <div class="cart-box-header">
+      <section class="kotak-keranjang cart-box">
+        <div class="kepala-keranjang cart-box-header">
           <h2>Daftar Produk (<span id="itemCount">0 Produk</span>)</h2>
-          <button id="clearCartBtn" class="btn-clear">Kosongkan Keranjang</button>
+          <button type="button" id="clearCartBtn" class="tombol-hapus-semua btn-clear">Kosongkan Keranjang</button>
         </div>
 
-        <div class="cart-list" id="cartList">
+        <div class="daftar-barang cart-list" id="cartList">
           <!-- Rendered dynamically by js/keranjang.js -->
         </div>
       </section>
 
       <!-- Kolom Kanan: Summary Belanja -->
-      <aside class="summary-aside">
+      <aside class="ringkasan-belanja summary-aside">
         <h2>Ringkasan Belanja</h2>
 
-        <!-- Voucher Input -->
-        <div class="voucher-box">
+        <!-- Masukan Kupon -->
+        <div class="kotak-kupon voucher-box">
           <input type="text" id="voucherInput" placeholder="Kode kupon: SNACKHEMAT">
-          <button type="button" id="applyVoucherBtn" class="btn-apply-voucher">Gunakan</button>
+          <button type="button" id="applyVoucherBtn" class="tombol-kupon btn-apply-voucher">Gunakan</button>
         </div>
-        <div id="voucherMsg" class="voucher-msg" style="display:none;"></div>
+        <div id="voucherMsg" class="pesan-kupon voucher-msg" style="display:none;"></div>
 
-        <!-- Rincian Biaya -->
-        <div class="summary-rows">
-          <div class="summary-row">
-            <span>Total Harga Produk</span>
-            <span id="cartSubtotal">Rp 0</span>
-          </div>
-          <div class="summary-row discount">
-            <span>Diskon Member Promo</span>
-            <span id="cartDiscount">- Rp 5.000</span>
-          </div>
-          <div class="summary-row total">
-            <span>Total Tagihan</span>
-            <span id="cartTotal">Rp 0</span>
-          </div>
-        </div>
+        <!-- Rincian Biaya Tabel Dasar -->
+        <table style="width:100%;margin-bottom:20px;border-collapse:collapse;" class="rincian-biaya summary-rows">
+          <tr class="baris-biaya summary-row">
+            <td style="padding:6px 0;">Total Harga Produk</td>
+            <td style="text-align:right;" id="cartSubtotal">Rp 0</td>
+          </tr>
+          <tr class="baris-biaya diskon summary-row discount">
+            <td style="padding:6px 0;">Diskon Member Promo</td>
+            <td style="text-align:right;" id="cartDiscount">- Rp 5.000</td>
+          </tr>
+          <tr class="baris-biaya total summary-row total">
+            <td style="padding:10px 0 0;font-weight:800;">Total Tagihan</td>
+            <td style="text-align:right;color:#e8820c;padding:10px 0 0;font-weight:800;" id="cartTotal">Rp 0</td>
+          </tr>
+        </table>
 
-        <a href="checkout.html" class="btn-checkout-primary">Lanjut ke Pembayaran →</a>
-        <a href="katalog.html" class="btn-continue-shop">← Lanjut Belanja Camilan</a>
+        <a href="checkout.html" class="tombol-checkout btn-checkout-primary">Lanjut ke Pembayaran →</a>
+        <a href="katalog.html" class="tombol-lanjut btn-continue-shop">← Lanjut Belanja Camilan</a>
       </aside>
     </div>
   </main>

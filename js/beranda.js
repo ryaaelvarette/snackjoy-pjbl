@@ -1,19 +1,22 @@
 document.addEventListener("DOMContentLoaded", function () {
 
-  // === Pilih Kategori (tombol aktif) ===
-  var cats = document.querySelectorAll(".cat");
+  // Pilih Kategori (tombol aktif)
+  var cats = document.querySelectorAll(".tombol-kategori, .cat");
   var i;
   for (i = 0; i < cats.length; i++) {
     cats[i].addEventListener("click", function () {
       var j;
       for (j = 0; j < cats.length; j++) {
+        cats[j].classList.remove("aktif");
         cats[j].classList.remove("active");
       }
+      this.classList.add("aktif");
       this.classList.add("active");
     });
   }
 
-  var wishBtns = document.querySelectorAll(".wish");
+  // Tombol Suka / Wishlist
+  var wishBtns = document.querySelectorAll(".tombol-suka, .wish");
   for (i = 0; i < wishBtns.length; i++) {
     wishBtns[i].addEventListener("click", function (e) {
       e.preventDefault();
@@ -26,21 +29,21 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Cari elemen ancestor dengan class tertentu (pengganti closest)
-  function findAncestor(el, cls) {
+  // Cari elemen ancestor dengan class tertentu
+  function findAncestor(el, cls1, cls2) {
     while (el && el.parentElement) {
       el = el.parentElement;
-      if (el.classList && el.classList.contains(cls)) return el;
+      if (el.classList && (el.classList.contains(cls1) || el.classList.contains(cls2))) return el;
     }
     return null;
   }
 
-  // === Tambah ke Keranjang ===
-  var addBtns = document.querySelectorAll(".add");
+  // Tambah ke Keranjang
+  var addBtns = document.querySelectorAll(".tombol-beli, .add");
   for (i = 0; i < addBtns.length; i++) {
     addBtns[i].addEventListener("click", function () {
       var id   = Number(this.getAttribute("data-id")) || 1;
-      var card = findAncestor(this, "card");
+      var card = findAncestor(this, "kartu-produk", "card");
       var prod = null;
 
       if (typeof getProductById === "function") {

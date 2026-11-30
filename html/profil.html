@@ -8,12 +8,12 @@
 </head>
 <body>
 
-  <!-- Top Navbar -->
-  <header class="navbar">
-    <div class="container nav-container">
-      <a href="index-landingpage.html" class="logo">SnackJoy</a>
+  <!-- Menu Atas -->
+  <header class="menu-atas navbar">
+    <div class="pembungkus isi-menu-atas nav-container">
+      <a href="index-landingpage.html" class="logo-toko logo">SnackJoy</a>
 
-      <nav class="nav-links">
+      <nav class="link-menu nav-links">
         <a href="index-landingpage.html">Beranda</a>
         <a href="katalog.html">Katalog</a>
         <a href="produk.html">Produk</a>
@@ -21,59 +21,60 @@
         <a href="ulasan.html">Ulasan</a>
       </nav>
 
-      <div class="nav-actions">
-        <a href="keranjang.html" style="font-size:16px;">🛒</a>
-        <a href="profil.html" style="font-size:16px;margin-left:14px;" class="active">👤</a>
+      <div class="aksi-menu nav-actions">
+        <a href="keranjang.html">🛒</a>
+        <a href="profil.html" style="margin-left:14px;" class="aktif active">👤</a>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <nav class="breadcrumb">
+  <main class="pembungkus container">
+    <!-- Jejak Halaman -->
+    <p class="jejak-halaman breadcrumb">
       <a href="index-landingpage.html">Beranda</a> / <strong>Kelola Profil</strong>
-    </nav>
+    </p>
 
-    <div class="profile-card">
-      <div class="profile-header">
-        <div class="avatar-large" id="displayAvatar">A</div>
-        <div class="profile-meta">
+    <div class="kartu-profil profile-card">
+      <div class="kepala-profil profile-header">
+        <div class="foto-profil avatar-large" id="displayAvatar">A</div>
+        <div class="data-profil profile-meta">
           <h1 id="displayName">Arya Dwimulya</h1>
           <p id="displayEmail">aryaardyomo02@gmail.com</p>
-          <span class="member-badge" id="displayMemberSince">Member SnackJoy</span>
+          <span class="lencana-member member-badge" id="displayMemberSince">Member SnackJoy</span>
         </div>
       </div>
 
       <form id="profileForm">
-        <div class="profile-form-grid">
-          <div class="form-group">
+        <div class="kisi-formulir profile-form-grid">
+          <div class="grup-input form-group">
             <label for="profileName">Nama Lengkap</label>
             <input type="text" id="profileName" required>
           </div>
 
-          <div class="form-group">
+          <div class="grup-input form-group">
             <label for="profileEmail">Alamat Email</label>
             <input type="email" id="profileEmail" required>
           </div>
 
-          <div class="form-group">
+          <div class="grup-input form-group">
             <label for="profilePhone">Nomor WhatsApp / Telepon</label>
             <input type="tel" id="profilePhone" required>
           </div>
 
-          <div class="form-group">
+          <div class="grup-input form-group">
             <label for="profileRole">Status Keanggotaan</label>
             <input type="text" id="profileRole" value="Silver Member SnackJoy (Diskon 5%)" disabled style="background:#f0eade;color:#666;">
           </div>
 
-          <div class="form-group full">
+          <div class="grup-input lebar-penuh form-group full">
             <label for="profileAddress">Alamat Pengiriman Utama</label>
             <textarea id="profileAddress" rows="3" required></textarea>
           </div>
         </div>
 
-        <div class="profile-actions">
-          <button type="button" id="pageLogoutBtn" class="btn-logout">🚪 Keluar Akun</button>
-          <button type="submit" class="btn-save">Simpan Perubahan Profil</button>
+        <div class="tombol-aksi profile-actions">
+          <button type="button" id="pageLogoutBtn" class="tombol-keluar btn-logout">🚪 Keluar Akun</button>
+          <button type="submit" class="tombol-simpan btn-save">Simpan Perubahan Profil</button>
         </div>
       </form>
     </div>

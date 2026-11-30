@@ -85,17 +85,17 @@ function renderProducts() {
       ? '<img src="' + p.image + '" alt="' + p.name + '">'
       : '<span class="emoji">' + (p.emoji || "🍪") + '</span>';
 
-    html += '<article class="card">' +
-      '<div class="card-img" onclick="window.location.href=\'detail-produk.html?id=' + p.id + '\'" style="cursor:pointer;">' +
-        '<button class="heart' + likedClass + '" data-id="' + p.id + '" aria-label="Suka" onclick="event.stopPropagation()">♥</button>' +
+    html += '<article class="kartu-produk card">' +
+      '<div class="gambar-produk card-img" onclick="window.location.href=\'detail-produk.html?id=' + p.id + '\'" style="cursor:pointer;">' +
+        '<button class="tombol-suka heart' + likedClass + '" data-id="' + p.id + '" aria-label="Suka" onclick="event.stopPropagation()">♥</button>' +
         imgHtml +
       '</div>' +
-      '<div class="card-body">' +
-        '<div class="card-cat">' + p.category + '</div>' +
-        '<h3 class="card-name"><a href="detail-produk.html?id=' + p.id + '" style="color:inherit;text-decoration:none;">' + p.name + '</a></h3>' +
-        '<div class="card-rate"><span class="star">★</span> ' + p.rating + ' · ' + p.reviewsCount + ' ulasan</div>' +
-        '<div class="card-price">' + formatRp(p.price) + ' <s>' + formatRp(p.oldPrice) + '</s></div>' +
-        '<button class="add-btn" data-id="' + p.id + '">+ Keranjang</button>' +
+      '<div class="detail-produk card-body">' +
+        '<div class="kategori-produk card-cat">' + p.category + '</div>' +
+        '<h3 class="nama-produk card-name"><a href="detail-produk.html?id=' + p.id + '" style="color:inherit;text-decoration:none;">' + p.name + '</a></h3>' +
+        '<div class="rating-produk card-rate"><span class="bintang star">★</span> ' + p.rating + ' · ' + p.reviewsCount + ' ulasan</div>' +
+        '<div class="harga-produk card-price">' + formatRp(p.price) + ' <s>' + formatRp(p.oldPrice) + '</s></div>' +
+        '<button class="tombol-beli add-btn" data-id="' + p.id + '">+ Keranjang</button>' +
       '</div>' +
     '</article>';
   }

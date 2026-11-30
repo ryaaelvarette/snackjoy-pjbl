@@ -1,20 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
-:root {
-  --orange: #f5a623;
-  --orange-dark: #e8820c;
-  --cream: #fdf3e6;
-  --brown: #2b1d14;
-  --text: #2b2b2b;
-  --muted: #8a8a8a;
-  --line: #eadfce;
-  --white: #ffffff;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --shadow: 0 4px 16px rgba(43, 29, 20, 0.06);
-}
-
+/* 1. Pengaturan Dasar */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -22,9 +8,9 @@
 }
 
 body {
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  color: var(--text);
-  background: var(--cream);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: #2b2b2b;
+  background-color: #fdf3e6;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -40,72 +26,72 @@ button {
   border: none;
 }
 
-.container {
+.pembungkus {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
-/* Navbar */
-.navbar {
-  background: #fff;
-  border-bottom: 1px solid var(--line);
+/* 2. Menu Atas */
+.menu-atas {
+  background-color: #ffffff;
+  border-bottom: 1px solid #eadfce;
   position: sticky;
   top: 0;
   z-index: 100;
 }
 
-.nav-container {
+.isi-menu-atas {
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: 70px;
 }
 
-.logo {
+.logo-toko {
   font-size: 22px;
   font-weight: 800;
-  color: var(--orange-dark);
+  color: #e8820c;
 }
 
-.nav-links {
+.link-menu {
   display: flex;
   gap: 28px;
   font-size: 14px;
   font-weight: 600;
 }
 
-.nav-links a:hover {
-  color: var(--orange-dark);
+.link-menu a:hover {
+  color: #e8820c;
 }
 
-.user-badge {
+.label-pengguna {
   display: flex;
   align-items: center;
   gap: 8px;
   font-weight: 600;
   font-size: 13px;
-  color: var(--brown);
+  color: #2b1d14;
 }
 
-/* Breadcrumb */
-.breadcrumb {
+/* 3. Jejak Halaman (Breadcrumb) */
+.jejak-halaman {
   margin: 24px 0 16px;
   font-size: 13px;
-  color: var(--muted);
+  color: #8a8a8a;
 }
 
-.breadcrumb a {
-  color: var(--muted);
+.jejak-halaman a {
+  color: #8a8a8a;
 }
 
-.breadcrumb strong {
-  color: var(--brown);
+.jejak-halaman strong {
+  color: #2b1d14;
 }
 
-/* Layout 2 Kolom Checkout */
-.checkout-layout {
+/* 4. Tata Letak Checkout */
+.tata-letak-checkout {
   display: grid;
   grid-template-columns: 1.7fr 1.1fr;
   gap: 32px;
@@ -113,168 +99,164 @@ button {
   align-items: start;
 }
 
-@media (max-width: 860px) {
-  .checkout-layout {
-    grid-template-columns: 1fr;
-  }
-}
-
-.section-box {
-  background: #fff;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
+.kotak-bagian {
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #eadfce;
   padding: 24px;
   margin-bottom: 24px;
-  box-shadow: var(--shadow);
+  box-shadow: 0 4px 16px rgba(43, 29, 20, 0.06);
 }
 
-.section-title {
+.judul-bagian {
   font-size: 17px;
   font-weight: 800;
-  color: var(--brown);
+  color: #2b1d14;
   margin-bottom: 18px;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-/* Form Fields */
-.form-grid {
+/* 5. Formulir Alamat */
+.kisi-formulir {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
 }
 
-.form-group.full {
+.grup-input.lebar-penuh {
   grid-column: 1 / -1;
 }
 
-.form-group label {
+.grup-input label {
   display: block;
   font-size: 13px;
   font-weight: 600;
-  color: var(--brown);
+  color: #2b1d14;
   margin-bottom: 6px;
 }
 
-.form-group input,
-.form-group select,
-.form-group textarea {
+.grup-input input,
+.grup-input select,
+.grup-input textarea {
   width: 100%;
   padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line);
-  background: #faf6f0;
+  border-radius: 8px;
+  border: 1px solid #eadfce;
+  background-color: #faf6f0;
   font-family: inherit;
   font-size: 13px;
   outline: none;
   transition: border-color 0.2s;
 }
 
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  border-color: var(--orange);
-  background: #fff;
+.grup-input input:focus,
+.grup-input select:focus,
+.grup-input textarea:focus {
+  border-color: #f5a623;
+  background-color: #ffffff;
 }
 
-/* Payment Methods */
-.payment-methods {
+/* 6. Pilihan Metode Bayar */
+.pilihan-bayar {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.payment-card {
+.kartu-bayar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 14px 18px;
-  border-radius: var(--radius-md);
-  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  border: 1.5px solid #eadfce;
   cursor: pointer;
   transition: all 0.2s;
 }
 
-.payment-card:hover {
-  border-color: var(--orange);
+.kartu-bayar:hover {
+  border-color: #f5a623;
 }
 
-.payment-card.selected {
-  border-color: var(--orange-dark);
-  background: #fffaf2;
+.kartu-bayar.terpilih,
+.kartu-bayar.selected {
+  border-color: #e8820c;
+  background-color: #fffaf2;
 }
 
-.payment-info {
+.info-bayar {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.payment-radio {
-  accent-color: var(--orange-dark);
+.radio-bayar {
+  accent-color: #e8820c;
   width: 16px;
   height: 16px;
 }
 
-/* Order Summary Aside */
-.order-summary {
-  background: #fff;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
+/* 7. Aside Ringkasan Pesanan */
+.ringkasan-pesanan {
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #eadfce;
   padding: 24px;
-  box-shadow: var(--shadow);
+  box-shadow: 0 4px 16px rgba(43, 29, 20, 0.06);
   position: sticky;
   top: 90px;
 }
 
-.item-row {
+.baris-barang {
   display: flex;
   align-items: center;
   gap: 14px;
   padding: 12px 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid #eadfce;
 }
 
-.item-thumb {
+.gambar-barang {
   width: 60px;
   height: 60px;
-  background: #faf4ed;
-  border-radius: var(--radius-sm);
+  background-color: #faf4ed;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.item-thumb img {
+.gambar-barang img {
   width: 80%;
   height: 80%;
   object-fit: contain;
 }
 
-.item-meta {
+.info-barang {
   flex: 1;
 }
 
-.item-name {
+.nama-barang {
   font-size: 13px;
   font-weight: 700;
-  color: var(--brown);
+  color: #2b1d14;
   line-height: 1.3;
 }
 
-.item-qty {
+.jumlah-barang {
   font-size: 12px;
-  color: var(--muted);
+  color: #8a8a8a;
 }
 
-.item-price {
+.harga-barang {
   font-weight: 700;
-  color: var(--brown);
+  color: #2b1d14;
   font-size: 13px;
 }
 
-.summary-calc {
+/* 8. Rincian Biaya */
+.rincian-biaya {
   margin: 18px 0;
   display: flex;
   flex-direction: column;
@@ -282,37 +264,44 @@ button {
   font-size: 13px;
 }
 
-.calc-row {
+.baris-hitung {
   display: flex;
   justify-content: space-between;
-  color: #555;
+  color: #555555;
 }
 
-.calc-row.total {
-  border-top: 1px solid var(--line);
+.baris-hitung.total {
+  border-top: 1px solid #eadfce;
   padding-top: 12px;
   margin-top: 6px;
   font-size: 16px;
   font-weight: 800;
-  color: var(--brown);
+  color: #2b1d14;
 }
 
-.calc-row.discount {
+.baris-hitung.diskon {
   color: #22a45d;
 }
 
-.btn-checkout {
+.tombol-bayar {
   width: 100%;
   padding: 12px 0;
-  background: var(--orange);
-  color: #fff;
+  background-color: #f5a623;
+  color: #ffffff;
   font-weight: 800;
   font-size: 14px;
-  border-radius: var(--radius-md);
-  transition: background 0.2s;
+  border-radius: 12px;
+  transition: background-color 0.2s;
   box-shadow: 0 4px 12px rgba(245, 166, 35, 0.4);
 }
 
-.btn-checkout:hover {
-  background: var(--orange-dark);
+.tombol-bayar:hover {
+  background-color: #e8820c;
+}
+
+/* 9. Responsif */
+@media (max-width: 860px) {
+  .tata-letak-checkout {
+    grid-template-columns: 1fr;
+  }
 }

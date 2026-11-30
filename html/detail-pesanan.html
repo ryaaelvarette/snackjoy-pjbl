@@ -8,83 +8,84 @@
 </head>
 <body>
 
-  <!-- Top Navbar -->
-  <header class="navbar">
-    <div class="container nav-container">
-      <a href="index-landingpage.html" class="logo">SnackJoy</a>
+  <!-- Menu Atas -->
+  <header class="menu-atas navbar">
+    <div class="pembungkus isi-menu-atas nav-container">
+      <a href="index-landingpage.html" class="logo-toko logo">SnackJoy</a>
 
-      <nav class="nav-links">
+      <nav class="link-menu nav-links">
         <a href="index-landingpage.html">Beranda</a>
         <a href="katalog.html">Katalog</a>
         <a href="produk.html">Produk</a>
-        <a href="riwayat-pesanan.html" class="active">Riwayat Pesanan</a>
+        <a href="riwayat-pesanan.html" class="aktif active">Riwayat Pesanan</a>
         <a href="ulasan.html">Ulasan</a>
       </nav>
 
-      <div class="nav-actions">
-        <a href="keranjang.html" style="font-size:16px;">🛒</a>
-        <a href="login.html" style="font-size:16px;margin-left:14px;">👤</a>
+      <div class="aksi-menu nav-actions">
+        <a href="keranjang.html">🛒</a>
+        <a href="login.html" style="margin-left:14px;">👤</a>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <nav class="breadcrumb">
+  <main class="pembungkus container">
+    <!-- Jejak Halaman -->
+    <p class="jejak-halaman breadcrumb">
       <a href="index-landingpage.html">Beranda</a> / <a href="riwayat-pesanan.html">Riwayat Pesanan</a> / <strong id="bcOrderId">Detail Pesanan</strong>
-    </nav>
+    </p>
 
-    <div class="order-detail-card">
+    <div class="kartu-detail order-detail-card">
       <!-- Header -->
-      <div class="detail-header">
+      <div class="kepala-detail detail-header">
         <div>
           <h1>Detail Pesanan <span id="viewOrderId">#SJ-94821</span></h1>
           <p>Dipesan pada <span id="viewOrderDate">25 Nov 2026, 11:20 WIB</span></p>
         </div>
-        <span class="badge-status" id="viewOrderStatus">Diproses</span>
+        <span class="lencana-status badge-status" id="viewOrderStatus">Diproses</span>
       </div>
 
-      <!-- Tracking Stepper -->
-      <div class="tracking-stepper">
-        <div class="step-item completed">
-          <div class="step-icon">✓</div>
-          <div class="step-title">Pesanan Dibuat</div>
-          <div class="step-time">11:20</div>
+      <!-- Pelacak Status -->
+      <div class="pelacak-status tracking-stepper">
+        <div class="langkah-status step-item selesai completed">
+          <div class="ikon-langkah step-icon">✓</div>
+          <div class="judul-langkah step-title">Pesanan Dibuat</div>
+          <div class="waktu-langkah step-time">11:20</div>
         </div>
-        <div class="step-item completed">
-          <div class="step-icon">✓</div>
-          <div class="step-title">Pembayaran Dikonfirmasi</div>
-          <div class="step-time">11:22</div>
+        <div class="langkah-status step-item selesai completed">
+          <div class="ikon-langkah step-icon">✓</div>
+          <div class="judul-langkah step-title">Pembayaran Dikonfirmasi</div>
+          <div class="waktu-langkah step-time">11:22</div>
         </div>
-        <div class="step-item active">
-          <div class="step-icon">📦</div>
-          <div class="step-title">Sedang Dikemas</div>
-          <div class="step-time">Hari Ini</div>
+        <div class="langkah-status step-item aktif active">
+          <div class="ikon-langkah step-icon">📦</div>
+          <div class="judul-langkah step-title">Sedang Dikemas</div>
+          <div class="waktu-langkah step-time">Hari Ini</div>
         </div>
-        <div class="step-item">
-          <div class="step-icon">🚚</div>
-          <div class="step-title">Dalam Pengiriman</div>
-          <div class="step-time">-</div>
+        <div class="langkah-status step-item">
+          <div class="ikon-langkah step-icon">🚚</div>
+          <div class="judul-langkah step-title">Dalam Pengiriman</div>
+          <div class="waktu-langkah step-time">-</div>
         </div>
-        <div class="step-item">
-          <div class="step-icon">🏁</div>
-          <div class="step-title">Selesai</div>
-          <div class="step-time">-</div>
+        <div class="langkah-status step-item">
+          <div class="ikon-langkah step-icon">🏁</div>
+          <div class="judul-langkah step-title">Selesai</div>
+          <div class="waktu-langkah step-time">-</div>
         </div>
       </div>
 
-      <!-- Info Pengiriman & Pembayaran Grid -->
-      <div class="detail-grid">
-        <div class="info-block">
+      <!-- Info Pengiriman & Pembayaran -->
+      <div class="kisi-informasi detail-grid">
+        <div class="kotak-info info-block">
           <h3>📍 Informasi Pengiriman</h3>
           <p>
             <strong id="viewRecipient">Arya Dwimulya</strong><br>
             <span id="viewPhone">0838-4794-4871</span><br>
             <span id="viewAddress">Jl. Tenimbar No.22, Kasin, Kec. Klojen, Kota Malang, Jawa Timur 65117</span><br><br>
-            <strong>Kurir:</strong> <span id="viewCourier">Reguler (J&T Express) - Resi: SJ984128919</span>
+            <strong>Kurir:</strong> <span id="viewCourier">Reguler (J&amp;T Express) - Resi: SJ984128919</span>
           </p>
         </div>
 
-        <div class="info-block">
+        <div class="kotak-info info-block">
           <h3>💳 Metode Pembayaran</h3>
           <p>
             <strong>Metode:</strong> <span id="viewPayment">QRIS (GoPay/OVO/ShopeePay)</span><br>
@@ -95,36 +96,36 @@
       </div>
 
       <!-- Daftar Produk Pesanan -->
-      <div class="product-items-card">
+      <div class="kotak-produk product-items-card">
         <h3>Produk yang Dipesan</h3>
         <div id="viewOrderItems">
           <!-- Rendered dynamically -->
         </div>
       </div>
 
-      <!-- Rincian Biaya -->
-      <div class="payment-summary">
-        <div class="payment-row">
-          <span>Total Harga Produk</span>
-          <span id="viewSubtotal">Rp 0</span>
-        </div>
-        <div class="payment-row">
-          <span>Biaya Pengiriman (Ongkir)</span>
-          <span id="viewShipping">Rp 10.000</span>
-        </div>
-        <div class="payment-row" style="color:#22a45d;">
-          <span>Diskon Promo Kupon</span>
-          <span id="viewDiscount">- Rp 5.000</span>
-        </div>
-        <div class="payment-row total">
-          <span>Total Pembayaran</span>
-          <span class="val" id="viewGrandTotal">Rp 0</span>
-        </div>
-      </div>
+      <!-- Rincian Biaya Tabel Dasar -->
+      <table style="width:100%;border-collapse:collapse;" class="rincian-bayar payment-summary">
+        <tr class="baris-hitung payment-row">
+          <td style="padding:6px 0;">Total Harga Produk</td>
+          <td style="text-align:right;" id="viewSubtotal">Rp 0</td>
+        </tr>
+        <tr class="baris-hitung payment-row">
+          <td style="padding:6px 0;">Biaya Pengiriman (Ongkir)</td>
+          <td style="text-align:right;" id="viewShipping">Rp 10.000</td>
+        </tr>
+        <tr class="baris-hitung payment-row" style="color:#22a45d;">
+          <td style="padding:6px 0;">Diskon Promo Kupon</td>
+          <td style="text-align:right;" id="viewDiscount">- Rp 5.000</td>
+        </tr>
+        <tr class="baris-hitung total payment-row total">
+          <td style="padding:10px 0 0;font-weight:800;">Total Pembayaran</td>
+          <td style="text-align:right;padding:10px 0 0;font-weight:800;" class="nilai-total val" id="viewGrandTotal">Rp 0</td>
+        </tr>
+      </table>
 
-      <div class="detail-actions">
-        <a href="riwayat-pesanan.html" class="btn-back">← Kembali ke Riwayat</a>
-        <a href="katalog.html" class="btn-buy-again">Beli Lagi Camilan Ini</a>
+      <div class="tombol-aksi detail-actions">
+        <a href="riwayat-pesanan.html" class="tombol-kembali btn-back">← Kembali ke Riwayat</a>
+        <a href="katalog.html" class="tombol-beli-lagi btn-buy-again">Beli Lagi Camilan Ini</a>
       </div>
     </div>
   </main>
@@ -133,7 +134,6 @@
   <script src="../js/cart.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      // Ambil ID dari URL (?id=...)
       var targetId = "";
       var urlSearch = window.location.search;
       if (urlSearch) {
@@ -153,7 +153,6 @@
       }
       if (!order && orders.length > 0) order = orders[0];
 
-      // Format Rupiah
       function fmtRp(n) {
         var angka = n || 0;
         var str = angka.toString();
@@ -178,8 +177,8 @@
         if (statusEl) {
           statusEl.textContent = order.status;
           var st = (order.status || "").toLowerCase();
-          if (st.indexOf("selesai") !== -1) statusEl.className = "badge-status selesai";
-          else if (st.indexOf("kirim") !== -1) statusEl.className = "badge-status dikirim";
+          if (st.indexOf("selesai") !== -1) statusEl.className = "lencana-status badge-status selesai";
+          else if (st.indexOf("kirim") !== -1) statusEl.className = "lencana-status badge-status dikirim";
         }
 
         el = document.getElementById("viewRecipient"); if (el) el.textContent = order.recipient || "Arya Dwimulya";
@@ -197,9 +196,8 @@
         var itemsEl = document.getElementById("viewOrderItems");
         if (itemsEl && order.items) {
           var html = "";
-          var j;
-          for (j = 0; j < order.items.length; j++) {
-            var item = order.items[j];
+          for (i = 0; i < order.items.length; i++) {
+            var item = order.items[i];
             var itemImg = item.image;
             if (!itemImg && typeof getProductByName === "function") {
               var found = getProductByName(item.name);
@@ -207,13 +205,13 @@
             }
             if (!itemImg) itemImg = "../assets/images/choco-chip-cookies.png";
 
-            html += '<div class="order-item-row">' +
+            html += '<div class="baris-barang order-item-row">' +
               '<img src="' + itemImg + '" alt="' + item.name + '">' +
-              '<div class="item-info">' +
+              '<div class="info-barang item-info">' +
                 '<strong>' + item.name + '</strong>' +
                 '<span>' + item.qty + ' pcs x ' + fmtRp(item.price) + '</span>' +
               '</div>' +
-              '<div class="item-cost">' + fmtRp(item.price * item.qty) + '</div>' +
+              '<div class="harga-barang item-cost">' + fmtRp(item.price * item.qty) + '</div>' +
             '</div>';
           }
           itemsEl.innerHTML = html;

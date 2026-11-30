@@ -59,15 +59,15 @@ document.addEventListener("DOMContentLoaded", function () {
       var html = "";
       for (i = 0; i < cart.length; i++) {
         var item = cart[i];
-        html += '<div class="item-row">' +
-          '<div class="item-thumb">' +
+        html += '<div class="baris-barang item-row">' +
+          '<div class="gambar-barang item-thumb">' +
             '<img src="' + (item.image || "../assets/images/choco-chip-cookies.png") + '" alt="' + item.name + '">' +
           '</div>' +
-          '<div class="item-meta">' +
-            '<div class="item-name">' + item.name + '</div>' +
-            '<div class="item-qty">' + item.qty + ' x ' + formatRupiah(item.price) + '</div>' +
+          '<div class="info-barang item-meta">' +
+            '<div class="nama-barang item-name">' + item.name + '</div>' +
+            '<div class="jumlah-barang item-qty">' + item.qty + ' x ' + formatRupiah(item.price) + '</div>' +
           '</div>' +
-          '<div class="item-price">' + formatRupiah(item.price * item.qty) + '</div>' +
+          '<div class="harga-barang item-price">' + formatRupiah(item.price * item.qty) + '</div>' +
         '</div>';
       }
       checkoutItemsEl.innerHTML = html;

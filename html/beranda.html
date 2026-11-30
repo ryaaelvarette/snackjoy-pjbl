@@ -1,164 +1,164 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SnackJoy - Camilan Enak, Harga Bersahabat</title>
-<link rel="stylesheet" href="../css/beranda.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SnackJoy - Camilan Enak, Harga Bersahabat</title>
+  <link rel="stylesheet" href="../css/beranda.css">
 </head>
 <body>
 
-  <!-- Navbar -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="index-landingpage.html" class="logo">SnackJoy</a>
-      <nav class="nav-links">
-        <a href="index-landingpage.html" class="active">Beranda</a>
+  <!-- Menu Atas -->
+  <header class="menu-atas">
+    <div class="pembungkus isi-menu-atas">
+      <a href="index-landingpage.html" class="logo-toko">SnackJoy</a>
+      <nav class="link-menu">
+        <a href="index-landingpage.html" class="aktif">Beranda</a>
         <a href="katalog.html">Katalog</a>
         <a href="produk.html">Produk</a>
         <a href="riwayat-pesanan.html">Riwayat Pesanan</a>
         <a href="ulasan.html">Ulasan</a>
       </nav>
-      <div class="nav-actions">
-        <label class="search">
+      <div class="aksi-menu">
+        <div class="kotak-cari">
           <input type="text" placeholder="Cari camilan favoritmu...">
-        </label>
-        <a href="keranjang.html" class="icon-btn" aria-label="Keranjang">🛒<span class="badge" id="cartBadge">0</span></a>
+        </div>
+        <a href="keranjang.html" class="tombol-ikon">🛒<span class="angka-keranjang" id="cartBadge">0</span></a>
 
         <div id="guestNav" style="display:flex;align-items:center;gap:10px;">
-          <a href="login.html" class="btn-nav btn-white">Masuk</a>
-          <a href="daftar.html" class="btn-nav btn-orange">Daftar</a>
+          <a href="login.html" class="tombol-menu tombol-putih">Masuk</a>
+          <a href="daftar.html" class="tombol-menu tombol-oranye">Daftar</a>
         </div>
 
         <div id="userNav" style="display:none;position:relative;">
-          <button type="button" id="profileMenuBtn" style="display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:9999px;border:1px solid var(--line);background:#fff;cursor:pointer;">
-            <div style="width:32px;height:32px;border-radius:50%;background:var(--orange-dark);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;" id="navAvatar">A</div>
-            <span id="navUserName" style="font-size:13px;font-weight:700;color:var(--brown);max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Arya</span>
-            <span style="font-size:10px;color:var(--muted);">▼</span>
+          <button type="button" id="profileMenuBtn" style="display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:9999px;border:1px solid #eadfce;background:#fff;cursor:pointer;">
+            <div style="width:32px;height:32px;border-radius:50%;background:#e8820c;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;" id="navAvatar">A</div>
+            <span id="navUserName" style="font-size:13px;font-weight:700;color:#2b1d14;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Arya</span>
+            <span style="font-size:10px;color:#8a8a8a;">▼</span>
           </button>
 
-          <div id="profileDropdown" style="display:none;position:absolute;top:calc(100% + 8px);right:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(43,29,20,0.12);min-width:200px;z-index:999;overflow:hidden;">
-            <div style="padding:12px 16px;border-bottom:1px solid var(--line);background:#faf6f0;">
-              <strong id="dropdownFullName" style="display:block;font-size:13px;color:var(--brown);">Arya Dwimulya</strong>
-              <small id="dropdownEmail" style="color:var(--muted);font-size:11px;">arya@snackjoy.id</small>
+          <div id="profileDropdown" style="display:none;position:absolute;top:calc(100% + 8px);right:0;background:#fff;border:1px solid #eadfce;border-radius:12px;box-shadow:0 8px 24px rgba(43,29,20,0.12);min-width:200px;z-index:999;overflow:hidden;">
+            <div style="padding:12px 16px;border-bottom:1px solid #eadfce;background:#faf6f0;">
+              <strong id="dropdownFullName" style="display:block;font-size:13px;color:#2b1d14;">Arya Dwimulya</strong>
+              <small id="dropdownEmail" style="color:#8a8a8a;font-size:11px;">arya@snackjoy.id</small>
             </div>
-            <a href="profil.html" style="display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:13px;font-weight:600;color:var(--brown);text-decoration:none;">
+            <a href="profil.html" style="display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:13px;font-weight:600;color:#2b1d14;text-decoration:none;">
               <span>👤</span> Kelola Profil
             </a>
-            <a href="riwayat-pesanan.html" style="display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:13px;font-weight:600;color:var(--brown);text-decoration:none;">
+            <a href="riwayat-pesanan.html" style="display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:13px;font-weight:600;color:#2b1d14;text-decoration:none;">
               <span>📦</span> Riwayat Pesanan
             </a>
-            <div style="border-top:1px solid var(--line);"></div>
+            <div style="border-top:1px solid #eadfce;"></div>
             <button type="button" id="logoutBtn" style="width:100%;text-align:left;display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:13px;font-weight:700;color:#e5484d;background:transparent;border:none;cursor:pointer;">
               <span>🚪</span> Keluar
             </button>
           </div>
         </div>
 
-        <a href="admin-login.html" class="btn-nav btn-orange">Admin</a>
+        <a href="admin-login.html" class="tombol-menu tombol-oranye">Admin</a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container">
+    <!-- Area Banner -->
+    <section class="area-banner">
+      <div class="pembungkus">
         <h1>Camilan Enak,<br><span>Harga Bersahabat.</span></h1>
-        <p class="lead">Dari camilan panggang fresh sampai keripik pedas, dengan kemasan kedap udara biar tetap renyah sampai rumah.</p>
+        <p class="teks-pengantar">Dari camilan panggang fresh sampai keripik pedas, dengan kemasan kedap udara biar tetap renyah sampai rumah.</p>
 
-        <div class="cta">
-          <a href="katalog.html" class="btn btn-primary">Belanja Sekarang →</a>
-          <a href="katalog.html" class="btn btn-light">Lihat Katalog</a>
+        <div class="teks-ajakan">
+          <a href="katalog.html" class="tombol-primer">Belanja Sekarang →</a>
+          <a href="katalog.html" class="tombol-terang">Lihat Katalog</a>
         </div>
 
-        <div class="stats">
+        <div class="angka-statistik">
           <div><strong>10+</strong><span>Varian Camilan</span></div>
           <div><strong>1rb+</strong><span>Ulasan Positif</span></div>
           <div><strong>4.9</strong><span>Rating Toko</span></div>
         </div>
 
-        <div class="categories" role="tablist">
-          <button class="cat active" role="tab">Cookies</button>
-          <button class="cat" role="tab">Keripik</button>
-          <button class="cat" role="tab">Biskuit</button>
-          <button class="cat" role="tab">Wafer</button>
+        <div class="daftar-kategori">
+          <button type="button" class="tombol-kategori aktif">Cookies</button>
+          <button type="button" class="tombol-kategori">Keripik</button>
+          <button type="button" class="tombol-kategori">Biskuit</button>
+          <button type="button" class="tombol-kategori">Wafer</button>
         </div>
       </div>
     </section>
 
-    <!-- Produk terlaris -->
-    <section class="best">
-      <div class="container">
+    <!-- Produk Terlaris -->
+    <section class="area-terlaris">
+      <div class="pembungkus">
         <h2>Produk Terlaris Minggu Ini</h2>
 
-        <div class="grid">
-          <article class="card">
-            <a href="detail-produk.html?id=1" class="thumb">
+        <div class="daftar-produk">
+          <div class="kartu-produk card">
+            <a href="detail-produk.html?id=1" class="gambar-produk thumb">
               <img src="../assets/images/choco-chip-cookies.png" alt="Choco Chip Cookies Premium">
-              <button class="wish" aria-label="Tambah ke wishlist">♡</button>
+              <button type="button" class="tombol-suka wish">♡</button>
             </a>
-            <p class="cat-name">Cookies</p>
-            <h3><a href="detail-produk.html?id=1" style="color:inherit;text-decoration:none;">Choco Chip Cookies Premium</a></h3>
-            <p class="rate"><span class="star">★</span> 4.9 · 128 ulasan</p>
-            <p class="price">Rp 24.500 <s>Rp 35.000</s></p>
-            <button class="add" data-id="1">+ Keranjang</button>
-          </article>
+            <p class="kategori-produk">Cookies</p>
+            <h3><a href="detail-produk.html?id=1">Choco Chip Cookies Premium</a></h3>
+            <p class="rating-produk"><span>★</span> 4.9 · 128 ulasan</p>
+            <p class="harga-produk">Rp 24.500 <s>Rp 35.000</s></p>
+            <button type="button" class="tombol-beli add" data-id="1">+ Keranjang</button>
+          </div>
 
-          <article class="card">
-            <a href="detail-produk.html?id=18" class="thumb">
+          <div class="kartu-produk card">
+            <a href="detail-produk.html?id=18" class="gambar-produk thumb">
               <img src="../assets/images/keripik singkong pedas manis.jpg" alt="Keripik Singkong Pedas Manis">
-              <button class="wish" aria-label="Tambah ke wishlist">♡</button>
+              <button type="button" class="tombol-suka wish">♡</button>
             </a>
-            <p class="cat-name">Keripik</p>
-            <h3><a href="detail-produk.html?id=18" style="color:inherit;text-decoration:none;">Keripik Singkong Pedas Manis</a></h3>
-            <p class="rate"><span class="star">★</span> 4.8 · 95 ulasan</p>
-            <p class="price">Rp 18.000 <s>Rp 22.000</s></p>
-            <button class="add" data-id="18">+ Keranjang</button>
-          </article>
+            <p class="kategori-produk">Keripik</p>
+            <h3><a href="detail-produk.html?id=18">Keripik Singkong Pedas Manis</a></h3>
+            <p class="rating-produk"><span>★</span> 4.8 · 95 ulasan</p>
+            <p class="harga-produk">Rp 18.000 <s>Rp 22.000</s></p>
+            <button type="button" class="tombol-beli add" data-id="18">+ Keranjang</button>
+          </div>
 
-          <article class="card">
-            <a href="detail-produk.html?id=16" class="thumb">
+          <div class="kartu-produk card">
+            <a href="detail-produk.html?id=16" class="gambar-produk thumb">
               <img src="../assets/images/Choco wafer stick.jpg" alt="Wafer Roll Cokelat Lumer">
-              <button class="wish" aria-label="Tambah ke wishlist">♡</button>
+              <button type="button" class="tombol-suka wish">♡</button>
             </a>
-            <p class="cat-name">Wafer</p>
-            <h3><a href="detail-produk.html?id=16" style="color:inherit;text-decoration:none;">Wafer Roll Cokelat Lumer</a></h3>
-            <p class="rate"><span class="star">★</span> 4.9 · 84 ulasan</p>
-            <p class="price">Rp 21.000 <s>Rp 26.000</s></p>
-            <button class="add" data-id="16">+ Keranjang</button>
-          </article>
+            <p class="kategori-produk">Wafer</p>
+            <h3><a href="detail-produk.html?id=16">Wafer Roll Cokelat Lumer</a></h3>
+            <p class="rating-produk"><span>★</span> 4.9 · 84 ulasan</p>
+            <p class="harga-produk">Rp 21.000 <s>Rp 26.000</s></p>
+            <button type="button" class="tombol-beli add" data-id="16">+ Keranjang</button>
+          </div>
 
-          <article class="card">
-            <a href="detail-produk.html?id=7" class="thumb">
+          <div class="kartu-produk card">
+            <a href="detail-produk.html?id=7" class="gambar-produk thumb">
               <img src="../assets/images/Keripik Pisang Coklat Lumer.jpg" alt="Keripik Pisang Cokelat Lumer">
-              <button class="wish" aria-label="Tambah ke wishlist">♡</button>
+              <button type="button" class="tombol-suka wish">♡</button>
             </a>
-            <p class="cat-name">Keripik</p>
-            <h3><a href="detail-produk.html?id=7" style="color:inherit;text-decoration:none;">Keripik Pisang Cokelat Lumer</a></h3>
-            <p class="rate"><span class="star">★</span> 4.9 · 110 ulasan</p>
-            <p class="price">Rp 23.000 <s>Rp 28.000</s></p>
-            <button class="add" data-id="7">+ Keranjang</button>
-          </article>
+            <p class="kategori-produk">Keripik</p>
+            <h3><a href="detail-produk.html?id=7">Keripik Pisang Cokelat Lumer</a></h3>
+            <p class="rating-produk"><span>★</span> 4.9 · 110 ulasan</p>
+            <p class="harga-produk">Rp 23.000 <s>Rp 28.000</s></p>
+            <button type="button" class="tombol-beli add" data-id="7">+ Keranjang</button>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Keunggulan -->
-    <section class="features">
-      <div class="container feat-grid">
-        <div class="feature">
-          <span class="f-ico">🚚</span>
+    <section class="area-keunggulan">
+      <div class="pembungkus kisi-keunggulan">
+        <div class="kartu-keunggulan">
+          <span class="ikon-keunggulan">🚚</span>
           <h3>Pengiriman Cepat</h3>
           <p>Dikirim hari yang sama untuk pesanan sebelum jam 3 sore.</p>
         </div>
-        <div class="feature">
-          <span class="f-ico">💧</span>
+        <div class="kartu-keunggulan">
+          <span class="ikon-keunggulan">🛡️</span>
           <h3>Garansi Renyah</h3>
           <p>Kalau camilan melempem saat sampai, kami ganti baru 100%.</p>
         </div>
-        <div class="feature">
-          <span class="f-ico">💳</span>
+        <div class="kartu-keunggulan">
+          <span class="ikon-keunggulan">💳</span>
           <h3>Bayar Fleksibel</h3>
           <p>Transfer bank, e-wallet, QRIS, sampai COD di seluruh kota.</p>
         </div>
@@ -166,17 +166,17 @@
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer-grid">
-      <div class="brand">
-        <h3 class="logo"><a href="index-landingpage.html" style="color:inherit;text-decoration:none;">SnackJoy</a></h3>
+  <!-- Bagian Bawah (Footer) -->
+  <footer class="bagian-bawah">
+    <div class="pembungkus konten-bawah">
+      <div class="merek-bawah">
+        <h3 class="logo-toko"><a href="index-landingpage.html">SnackJoy</a></h3>
         <p>Toko camilan online yang menyediakan snack berkualitas dengan harga terjangkau. Dikirim ke seluruh Indonesia.</p>
       </div>
 
-      <div>
+      <div class="kolom-bawah">
         <h4>Navigasi</h4>
-        <ul class="links">
+        <ul>
           <li><a href="index-landingpage.html">Beranda</a></li>
           <li><a href="katalog.html">Katalog</a></li>
           <li><a href="produk.html">Produk</a></li>
@@ -185,13 +185,13 @@
         </ul>
       </div>
 
-      <div>
+      <div class="kolom-bawah">
         <h4>Hubungi Kami</h4>
-        <ul class="contacts">
-          <li><span class="ico">✉</span><div><strong>Email</strong><span>hello@snackjoy.id</span></div></li>
-          <li><span class="ico">📞</span><div><strong>Telepon</strong><span>0888-8888-8888</span></div></li>
-          <li><span class="ico">💬</span><div><strong>WhatsApp</strong><span>0888-8888-8888</span></div></li>
-          <li><span class="ico">📍</span><div><strong>Alamat</strong><span>Jl. Tenimbar No.22, Kasin, Kec. Klojen, Kota Malang, Jawa Timur 65117</span></div></li>
+        <ul class="kontak-bawah">
+          <li><span>✉</span><div><strong>Email</strong><br><span>hello@snackjoy.id</span></div></li>
+          <li><span>📞</span><div><strong>Telepon</strong><br><span>0888-8888-8888</span></div></li>
+          <li><span>💬</span><div><strong>WhatsApp</strong><br><span>0888-8888-8888</span></div></li>
+          <li><span>📍</span><div><strong>Alamat</strong><br><span>Jl. Tenimbar No.22, Malang</span></div></li>
         </ul>
       </div>
     </div>
