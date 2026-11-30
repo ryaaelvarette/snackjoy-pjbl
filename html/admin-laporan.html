@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin SnackJoy - Laporan Penjualan</title>
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        SnackJoy Admin
+      </div>
+      <ul class="sidebar-menu">
+        <li><a href="admin-pesanan.html"><span>📦</span> Kelola Pesanan</a></li>
+        <li><a href="admin-laporan.html" class="active"><span>📊</span> Laporan Penjualan</a></li>
+        <li><a href="katalog.html" target="_blank"><span>🍪</span> Lihat Toko</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <div class="admin-profile">
+          <div class="admin-avatar">A</div>
+          <div>
+            <strong style="font-size:13px;display:block;">Arya Admin</strong>
+            <span style="font-size:11px;color:#8f7e71;">Super Administrator</span>
+          </div>
+        </div>
+        <a href="admin-login.html" title="Keluar" style="color:#c4b5a5;font-size:16px;">🚪</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-wrapper">
+      <header class="top-header">
+        <h1>Laporan Keuangan &amp; Penjualan</h1>
+        <div class="header-actions">
+          <button style="background:var(--orange);color:#fff;padding:8px 16px;border-radius:var(--radius-sm);font-weight:700;font-size:13px;">📥 Export PDF / Excel</button>
+        </div>
+      </header>
+
+      <div class="content-body">
+        <!-- Metric Cards -->
+        <div class="metric-grid">
+          <div class="metric-card">
+            <div class="metric-icon">💰</div>
+            <div class="metric-info">
+              <h4>Total Pendapatan</h4>
+              <div class="metric-num">Rp 34.850.000</div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon">📈</div>
+            <div class="metric-info">
+              <h4>Penjualan Bulan Ini</h4>
+              <div class="metric-num">Rp 12.400.000</div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon">🍪</div>
+            <div class="metric-info">
+              <h4>Produk Terjual</h4>
+              <div class="metric-num">2.418 item</div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon">⭐</div>
+            <div class="metric-info">
+              <h4>Rata-rata Rating</h4>
+              <div class="metric-num">4.9 / 5.0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grafik Batang Penjualan Mingguan -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Tren Pendapatan Mingguan (November 2026)</h3>
+            <span style="font-size:13px;color:var(--orange-dark);font-weight:700;">+18% dibanding bulan lalu</span>
+          </div>
+          <div class="chart-bars">
+            <div class="bar-col">
+              <div class="bar-fill" style="height: 45%;"></div>
+              <span class="bar-label">Sen</span>
+            </div>
+            <div class="bar-col">
+              <div class="bar-fill" style="height: 60%;"></div>
+              <span class="bar-label">Sel</span>
+            </div>
+            <div class="bar-col">
+              <div class="bar-fill" style="height: 50%;"></div>
+              <span class="bar-label">Rab</span>
+            </div>
+            <div class="bar-col">
+              <div class="bar-fill" style="height: 75%;"></div>
+              <span class="bar-label">Kam</span>
+            </div>
+            <div class="bar-col">
+              <div class="bar-fill" style="height: 90%;"></div>
+              <span class="bar-label">Jum</span>
+            </div>
+            <div class="bar-col">
+              <div class="bar-fill" style="height: 100%;"></div>
+              <span class="bar-label">Sab</span>
+            </div>
+            <div class="bar-col">
+              <div class="bar-fill" style="height: 85%;"></div>
+              <span class="bar-label">Min</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabel Detail Laporan -->
+        <div class="table-box">
+          <div class="table-header">
+            <h3>Produk Terlaris Berdasarkan Revenue</h3>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Nama Produk</th>
+                <th>Kategori</th>
+                <th>Terjual</th>
+                <th>Harga Satuan</th>
+                <th>Total Omset</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Choco Chip Cookies Premium</strong></td>
+                <td>Cookies</td>
+                <td>820 pcs</td>
+                <td>Rp 24.500</td>
+                <td><strong>Rp 20.090.000</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Keripik Singkong Balado</strong></td>
+                <td>Keripik</td>
+                <td>540 pcs</td>
+                <td>Rp 18.000</td>
+                <td><strong>Rp 9.720.000</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Wafer Coklat Double Melt</strong></td>
+                <td>Wafer</td>
+                <td>360 pcs</td>
+                <td>Rp 14.000</td>
+                <td><strong>Rp 5.040.000</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>e41
+    </main>
+  </div>
+
+</body>
+</html>

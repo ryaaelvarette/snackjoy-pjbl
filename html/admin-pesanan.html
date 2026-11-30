@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin SnackJoy - Kelola Pesanan</title>
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        SnackJoy Admin
+      </div>
+      <ul class="sidebar-menu">
+        <li><a href="admin-pesanan.html" class="active"><span>📦</span> Kelola Pesanan</a></li>
+        <li><a href="admin-laporan.html"><span>📊</span> Laporan Penjualan</a></li>
+        <li><a href="katalog.html" target="_blank"><span>🍪</span> Lihat Toko</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <div class="admin-profile">
+          <div class="admin-avatar">A</div>
+          <div>
+            <strong style="font-size:13px;display:block;">Arya Admin</strong>
+            <span style="font-size:11px;color:#8f7e71;">Super Administrator</span>
+          </div>
+        </div>
+        <a href="admin-login.html" title="Keluar" style="color:#c4b5a5;font-size:16px;">🚪</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-wrapper">
+      <header class="top-header">
+        <h1>Daftar Pesanan Masuk</h1>
+        <div class="header-actions">
+          <span style="color:var(--muted);font-size:13px;">📅 Hari ini: 25 Nov 2026</span>
+          <a href="admin-login.html" style="font-size:13px;font-weight:700;color:#e5484d;">Keluar</a>
+        </div>
+      </header>
+
+      <div class="content-body">
+        <!-- Metric Cards -->
+        <div class="metric-grid">
+          <div class="metric-card">
+            <div class="metric-icon">📥</div>
+            <div class="metric-info">
+              <h4>Total Pesanan</h4>
+              <div class="metric-num">1.420</div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon">⏳</div>
+            <div class="metric-info">
+              <h4>Menunggu Bayar</h4>
+              <div class="metric-num">18</div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon">🚚</div>
+            <div class="metric-info">
+              <h4>Sedang Dikirim</h4>
+              <div class="metric-num">42</div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon">✅</div>
+            <div class="metric-info">
+              <h4>Pesanan Selesai</h4>
+              <div class="metric-num">1.360</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Tab Status -->
+        <div class="tab-filter">
+          <button class="tab-btn active" data-status="semua">Semua Pesanan (4)</button>
+          <button class="tab-btn" data-status="menunggu">Menunggu (1)</button>
+          <button class="tab-btn" data-status="diproses">Diproses (1)</button>
+          <button class="tab-btn" data-status="selesai">Selesai (2)</button>
+        </div>
+
+        <!-- Tabel Pesanan -->
+        <div class="table-box">
+          <div class="table-header">
+            <h3>Daftar Transaksi Terbaru</h3>
+            <span style="font-size:12px;color:var(--muted);">Terakhir diperbarui 2 menit lalu</span>
+          </div>
+
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>No. Pesanan</th>
+                <th>Nama Pelanggan</th>
+                <th>Item Produk</th>
+                <th>Total Bayar</th>
+                <th>Metode</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-status="diproses">
+                <td><strong>#SJ-94821</strong></td>
+                <td>Arya Dwimulya</td>
+                <td>Choco Chip Cookies (2x), Keripik (1x)</td>
+                <td><strong>Rp 72.000</strong></td>
+                <td>QRIS</td>
+                <td><span class="status-badge diproses">Sedang Diproses</span></td>
+                <td><button class="btn-action" style="color:var(--orange-dark);font-weight:700;">Detail</button></td>
+              </tr>
+              <tr data-status="menunggu">
+                <td><strong>#SJ-94820</strong></td>
+                <td>Budi Santoso</td>
+                <td>Butter Cookies Klasik (3x)</td>
+                <td><strong>Rp 66.000</strong></td>
+                <td>Transfer VA</td>
+                <td><span class="status-badge menunggu">Menunggu Bayar</span></td>
+                <td><button class="btn-action" style="color:var(--orange-dark);font-weight:700;">Detail</button></td>
+              </tr>
+              <tr data-status="selesai">
+                <td><strong>#SJ-94819</strong></td>
+                <td>Siti Rahma</td>
+                <td>Wafer Coklat Lumer (4x)</td>
+                <td><strong>Rp 56.000</strong></td>
+                <td>COD</td>
+                <td><span class="status-badge selesai">Selesai</span></td>
+                <td><button class="btn-action" style="color:var(--orange-dark);font-weight:700;">Detail</button></td>
+              </tr>
+              <tr data-status="selesai">
+                <td><strong>#SJ-94818</strong></td>
+                <td>Dewi Lestari</td>
+                <td>Keripik Singkong Pedas (2x)</td>
+                <td><strong>Rp 36.000</strong></td>
+                <td>QRIS</td>
+                <td><span class="status-badge selesai">Selesai</span></td>
+                <td><button class="btn-action" style="color:var(--orange-dark);font-weight:700;">Detail</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/admin.js"></script>
+</body>
+</html>

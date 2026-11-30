@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnackJoy - Ulasan Pelanggan</title>
+  <link rel="stylesheet" href="../css/ulasan.css">
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index-landingpage.html" class="logo">SnackJoy</a>
+
+      <nav class="nav-links">
+        <a href="index-landingpage.html">Beranda</a>
+        <a href="katalog.html">Katalog</a>
+        <a href="produk.html">Produk</a>
+        <a href="riwayat-pesanan.html">Riwayat Pesanan</a>
+        <a href="ulasan.html" class="active">Ulasan</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="search-box">
+          <input type="text" placeholder="🔍 Cari ulasan atau camilan...">
+        </div>
+        <a href="keranjang.html" class="icon-btn" aria-label="Keranjang">
+          <span>🛒</span>
+          <span class="badge" id="cartBadge">0</span>
+        </a>
+
+        <!-- Guest state -->
+        <div id="guestNav" style="display:flex;align-items:center;gap:10px;">
+          <a href="login.html" style="font-weight:700;color:var(--brown);font-size:13px;padding:6px 14px;border:1px solid var(--line);border-radius:9999px;background:#fff;">Masuk</a>
+          <a href="daftar.html" style="font-weight:700;color:#fff;background:var(--orange);font-size:13px;padding:6px 14px;border-radius:9999px;">Daftar</a>
+        </div>
+
+        <!-- Logged in state -->
+        <div id="userNav" style="display:none;position:relative;">
+          <button type="button" id="profileMenuBtn" style="display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:9999px;border:1px solid var(--line);background:#fff;cursor:pointer;">
+            <div style="width:32px;height:32px;border-radius:50%;background:var(--orange-dark);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;" id="navAvatar">A</div>
+            <span id="navUserName" style="font-size:13px;font-weight:700;color:var(--brown);max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Arya</span>
+            <span style="font-size:10px;color:var(--muted);">▼</span>
+          </button>
+
+          <div id="profileDropdown" style="display:none;position:absolute;top:calc(100% + 8px);right:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(43,29,20,0.12);min-width:200px;z-index:999;overflow:hidden;">
+            <div style="padding:12px 16px;border-bottom:1px solid var(--line);background:#faf6f0;">
+              <strong id="dropdownFullName" style="display:block;font-size:13px;color:var(--brown);">Arya Dwimulya</strong>
+              <small id="dropdownEmail" style="color:var(--muted);font-size:11px;">arya@snackjoy.id</small>
+            </div>
+            <a href="profil.html" style="display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:13px;font-weight:600;color:var(--brown);text-decoration:none;">
+              <span>👤</span> Kelola Profil
+            </a>
+            <a href="riwayat-pesanan.html" style="display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:13px;font-weight:600;color:var(--brown);text-decoration:none;">
+              <span>📦</span> Riwayat Pesanan
+            </a>
+            <div style="border-top:1px solid var(--line);"></div>
+            <button type="button" id="logoutBtn" style="width:100%;text-align:left;display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:13px;font-weight:700;color:#e5484d;background:transparent;border:none;cursor:pointer;">
+              <span>🚪</span> Keluar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+      <a href="index-landingpage.html">Beranda</a> / <a href="katalog.html">Katalog</a> / <strong>Ulasan Pelanggan</strong>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1>Ulasan &amp; Penilaian Pelanggan</h1>
+      <p>Pengalaman jujur dari ribuan pecinta camilan renyah SnackJoy di seluruh Indonesia</p>
+    </div>
+
+    <!-- Layout 2 Kolom -->
+    <div class="reviews-layout">
+      <!-- Sisi Kiri: Rangkuman Rating & Tombol Tulis -->
+      <aside>
+        <div class="aside-card">
+          <div class="rating-overview">
+            <div class="big-score">4.9</div>
+            <div class="big-stars">★★★★★</div>
+            <div class="total-review-text" id="totalReviewsCount">128 ulasan terverifikasi</div>
+          </div>
+
+          <!-- Rating Bar Breakdown -->
+          <div class="rating-bars">
+            <div class="rating-bar-row">
+              <span class="star-label">★ 5</span>
+              <div class="bar-track"><div class="bar-progress" id="bar5" style="width: 88%;"></div></div>
+              <span class="count-label" id="count5">112</span>
+            </div>
+            <div class="rating-bar-row">
+              <span class="star-label">★ 4</span>
+              <div class="bar-track"><div class="bar-progress" id="bar4" style="width: 9%;"></div></div>
+              <span class="count-label" id="count4">12</span>
+            </div>
+            <div class="rating-bar-row">
+              <span class="star-label">★ 3</span>
+              <div class="bar-track"><div class="bar-progress" id="bar3" style="width: 2%;"></div></div>
+              <span class="count-label" id="count3">3</span>
+            </div>
+            <div class="rating-bar-row">
+              <span class="star-label">★ 2</span>
+              <div class="bar-track"><div class="bar-progress" id="bar2" style="width: 1%;"></div></div>
+              <span class="count-label" id="count2">1</span>
+            </div>
+            <div class="rating-bar-row">
+              <span class="star-label">★ 1</span>
+              <div class="bar-track"><div class="bar-progress" id="bar1" style="width: 0%;"></div></div>
+              <span class="count-label" id="count1">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Highlight Produk -->
+        <div class="mini-product">
+          <div class="mini-thumb">
+            <img src="../assets/images/choco-chip-cookies.png" alt="Choco Chip Cookies">
+          </div>
+          <div class="mini-meta">
+            <span class="mini-cat">Cookies Favorit</span>
+            <h4 class="mini-title">Choco Chip Cookies Premium</h4>
+            <div class="mini-price">Rp 24.500</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-write-review" id="btnOpenReviewModal">
+          <span>✍️</span> Tulis Ulasan Kamu
+        </button>
+      </aside>
+
+      <!-- Sisi Kanan: Daftar Ulasan & Filter -->
+      <section>
+        <!-- Filter Tabs / Pills -->
+        <div class="filter-pills">
+          <button class="pill-filter active" data-filter="semua">Semua (128)</button>
+          <button class="pill-filter" data-filter="foto">Dengan Foto 📸</button>
+          <button class="pill-filter" data-filter="5">Bintang 5 ⭐</button>
+          <button class="pill-filter" data-filter="4">Bintang 4</button>
+          <button class="pill-filter" data-filter="terbaru">Terbaru</button>
+        </div>
+
+        <!-- Reviews Dynamic List -->
+        <div class="reviews-list" id="reviewsList">
+          <!-- Rendered dynamically by js/ulasan.js -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <button class="page-btn">›</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal Tulis Ulasan -->
+  <div class="modal-overlay" id="reviewModal">
+    <div class="modal-box">
+      <span class="modal-close" id="closeModal">✕</span>
+      <h2>Tulis Ulasan Produk</h2>
+      <p class="desc">Bagikan kepuasan rasa camilan SnackJoy dengan pembeli lainnya!</p>
+
+      <form id="reviewForm">
+        <div class="form-group-modal">
+          <label>Beri Nilai Bintang:</label>
+          <div class="star-rating-select">
+            <span data-value="1" class="selected">★</span>
+            <span data-value="2" class="selected">★</span>
+            <span data-value="3" class="selected">★</span>
+            <span data-value="4" class="selected">★</span>
+            <span data-value="5" class="selected">★</span>
+          </div>
+        </div>
+
+        <div class="form-group-modal">
+          <label for="reviewAuthor">Nama Anda (Opsional jika belum login)</label>
+          <input type="text" id="reviewAuthor" placeholder="Contoh: Arya Dwimulya">
+        </div>
+
+        <div class="form-group-modal">
+          <label for="reviewVariantSelect">Pilih Varian Produk:</label>
+          <select id="reviewVariantSelect">
+            <option value="Original (350g)">Choco Chip Cookies - Original (350g)</option>
+            <option value="Double Choco (350g)">Choco Chip Cookies - Double Choco (350g)</option>
+            <option value="Matcha Choco (350g)">Choco Chip Cookies - Matcha Choco (350g)</option>
+            <option value="Keripik Pedas (200g)">Keripik Singkong Pedas (200g)</option>
+          </select>
+        </div>
+
+        <div class="form-group-modal">
+          <label for="reviewContent">Ceritakan Pengalamanmu:</label>
+          <textarea id="reviewContent" rows="4" placeholder="Ceritakan rasa, kerenyahan, pengemasan, dan layanan pengiriman..." required></textarea>
+        </div>
+
+        <div class="form-group-modal" style="display:flex;align-items:center;gap:8px;">
+          <input type="checkbox" id="reviewPhotoCheck" style="width:auto;" checked>
+          <label for="reviewPhotoCheck" style="margin:0;font-size:12px;font-weight:normal;color:#555;">Sertakan foto produk dari kemasan</label>
+        </div>
+
+        <button type="submit" class="btn-submit-review">Kirimkan Ulasan Sekarang</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-col">
+        <div class="footer-logo">SnackJoy</div>
+        <p class="footer-desc">
+          SnackJoy adalah surga camilan renyah dan lezat berkualitas tinggi. Diproduksi fresh dengan bahan pilihan, dikemas kedap udara untuk menjaga kerenyahan hingga gigitan terakhir.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h5>Tautan Cepat</h5>
+        <ul class="footer-links">
+          <li><a href="index-landingpage.html">Beranda</a></li>
+          <li><a href="katalog.html">Katalog Camilan</a></li>
+          <li><a href="produk.html">Koleksi Produk</a></li>
+          <li><a href="riwayat-pesanan.html">Lacak Pesanan</a></li>
+          <li><a href="ulasan.html">Ulasan Pembeli</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Hubungi Kami</h5>
+        <ul class="contact-list">
+          <li><span>📍</span> Jl. Tenimbar No.22, Kasin, Klojen, Kota Malang 65117</li>
+          <li><span>📧</span> hello@snackjoy.id</li>
+          <li><span>💬</span> WhatsApp: 0838-4794-4871</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container bottom-inner">
+        <span>&copy; 2026 SnackJoy Indonesia. All rights reserved.</span>
+        <span>Dibuat dengan cinta untuk pecinta camilan.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/products-data.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/ulasan.js"></script>
+</body>
+</html>

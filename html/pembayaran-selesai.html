@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnackJoy - Pembayaran Berhasil!</title>
+  <link rel="stylesheet" href="../css/pembayaran-selesai.css">
+</head>
+<body>
+
+  <main class="container">
+    <div class="success-card">
+      <div class="success-badge">✓</div>
+      <h1>Pembayaran Berhasil!</h1>
+      <p class="lead">Hore! Pesanan camilanmu sudah kami terima dan segera disiapkan oleh tim SnackJoy.</p>
+
+      <div class="receipt-box" id="receiptContent">
+        <div class="receipt-row">
+          <span class="label">Nomor Transaksi</span>
+          <span class="value" id="orderId">SJ-94821</span>
+        </div>
+        <div class="receipt-row">
+          <span class="label">Waktu Transaksi</span>
+          <span class="value" id="orderDate">25 Nov 2026, 11:20 WIB</span>
+        </div>
+        <div class="receipt-row">
+          <span class="label">Metode Pembayaran</span>
+          <span class="value" id="orderPayment">QRIS (Lunas)</span>
+        </div>
+        <div class="receipt-row">
+          <span class="label">Nama Penerima</span>
+          <span class="value" id="orderRecipient">Arya Dwimulya</span>
+        </div>
+        <div class="receipt-row">
+          <span class="label">Alamat Pengiriman</span>
+          <span class="value" id="orderAddress">Jl. Tenimbar No.22, Kasin, Klojen, Kota Malang</span>
+        </div>
+
+        <div class="item-breakdown" id="orderItems">
+          <!-- Item breakdown rendered dynamically -->
+        </div>
+
+        <div class="receipt-row highlight">
+          <span class="label">Total Pembayaran</span>
+          <span class="value" id="orderTotal">Rp 72.000</span>
+        </div>
+      </div>
+
+      <div class="success-actions">
+        <a href="detail-pesanan.html" id="btnDetailPesanan" class="btn-primary">Lihat Detail Pesanan →</a>
+        <a href="riwayat-pesanan.html" class="btn-outline">Riwayat Pesanan</a>
+        <a href="index-landingpage.html" class="btn-outline">Belanja Lagi</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/cart.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Ambil ID dari URL (?id=...)
+      var targetId = "";
+      var urlSearch = window.location.search;
+      if (urlSearch) {
+        var parts = urlSearch.substring(1).split("&");
+        var i;
+        for (i = 0; i < parts.length; i++) {
+          var pair = parts[i].split("=");
+          if (pair[0] === "id") { targetId = pair[1]; break; }
+        }
+      }
+
+      var orders = getOrders();
+      var currentOrder = null;
+      var i;
+      for (i = 0; i < orders.length; i++) {
+        if (orders[i].id === targetId) { currentOrder = orders[i]; break; }
+      }
+      if (!currentOrder && orders.length > 0) currentOrder = orders[0];
+
+      // Format Rupiah
+      function fmtRp(n) {
+        var angka = n || 0;
+        var str = angka.toString();
+        var result = "";
+        var count = 0;
+        var j;
+        for (j = str.length - 1; j >= 0; j--) {
+          result = str[j] + result;
+          count++;
+          if (count % 3 === 0 && j !== 0) result = "." + result;
+        }
+        return "Rp " + result;
+      }
+
+      if (currentOrder) {
+        var btnDetail = document.getElementById("btnDetailPesanan");
+        if (btnDetail) btnDetail.href = "detail-pesanan.html?id=" + currentOrder.id;
+
+        var el;
+        el = document.getElementById("orderId");        if (el) el.textContent = currentOrder.id;
+        el = document.getElementById("orderDate");      if (el) el.textContent = currentOrder.date;
+        el = document.getElementById("orderPayment");   if (el) el.textContent = currentOrder.paymentMethod + " (Lunas)";
+        el = document.getElementById("orderRecipient"); if (el) el.textContent = currentOrder.recipient;
+        el = document.getElementById("orderAddress");   if (el) el.textContent = currentOrder.address;
+        el = document.getElementById("orderTotal");     if (el) el.textContent = fmtRp(currentOrder.total);
+
+        var itemsEl = document.getElementById("orderItems");
+        if (itemsEl && currentOrder.items) {
+          var html = "";
+          var j;
+          for (j = 0; j < currentOrder.items.length; j++) {
+            var item = currentOrder.items[j];
+            html += '<div class="item-line">' +
+              '<span>' + item.name + ' (' + item.qty + 'x)</span>' +
+              '<strong>' + fmtRp(item.price * item.qty) + '</strong>' +
+            '</div>';
+          }
+          itemsEl.innerHTML = html;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

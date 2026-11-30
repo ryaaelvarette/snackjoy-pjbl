@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnackJoy - Checkout Pembayaran</title>
+  <link rel="stylesheet" href="../css/checkout.css">
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index-landingpage.html" class="logo">SnackJoy</a>
+
+      <nav class="nav-links">
+        <a href="index-landingpage.html">Beranda</a>
+        <a href="katalog.html">Katalog</a>
+        <a href="produk.html">Produk</a>
+        <a href="riwayat-pesanan.html">Riwayat Pesanan</a>
+      </nav>
+
+      <div class="nav-actions" style="display:flex;align-items:center;gap:14px;">
+        <a href="keranjang.html" style="font-size:14px;color:var(--brown);font-weight:600;">← Kembali ke Keranjang</a>
+        <div class="user-badge" style="display:flex;align-items:center;gap:6px;font-weight:700;">
+          <span>👤</span>
+          <span>Arya Dwimulya</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+      <a href="index-landingpage.html">Beranda</a> / <a href="keranjang.html">Keranjang</a> / <strong>Detail Pesanan &amp; Checkout</strong>
+    </nav>
+
+    <div style="margin-bottom:24px;">
+      <h1 style="font-size:26px;font-weight:800;color:var(--brown);margin-bottom:4px;">Detail Pesanan &amp; Checkout</h1>
+      <p style="color:var(--muted);font-size:14px;">Periksa rincian produk, alamat pengiriman, dan selesaikan pembayaranmu</p>
+    </div>
+
+    <form id="checkoutForm" class="checkout-layout">
+      <!-- Kolom Kiri: Alamat & Pembayaran -->
+      <section class="checkout-left">
+
+        <!-- Box 1: Informasi Pengiriman -->
+        <div class="section-box">
+          <h2 class="section-title">📍 Alamat Pengiriman</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="recipientName">Nama Penerima</label>
+              <input type="text" id="recipientName" value="Arya Dwimulya" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Nomor Telepon / WhatsApp</label>
+              <input type="tel" id="phone" value="083847944871" required>
+            </div>
+            <div class="form-group full">
+              <label for="address">Alamat Lengkap</label>
+              <textarea id="address" rows="3" required>Jl. Tenimbar No.22, Kasin, Kec. Klojen</textarea>
+            </div>
+            <div class="form-group">
+              <label for="city">Kota / Kabupaten</label>
+              <input type="text" id="city" value="Kota Malang" required>
+            </div>
+            <div class="form-group">
+              <label for="courier">Metode Pengiriman</label>
+              <select id="courier">
+                <option value="regular">Reguler (2-3 hari) - Rp 10.000</option>
+                <option value="express">Express (1 hari) - Rp 18.000</option>
+                <option value="instant">Instant (3 jam) - Rp 25.000</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Box 2: Metode Pembayaran -->
+        <div class="section-box">
+          <h2 class="section-title">💳 Metode Pembayaran</h2>
+          <div class="payment-methods">
+
+            <label class="payment-card selected">
+              <div class="payment-info">
+                <input type="radio" name="payment" class="payment-radio" value="QRIS" checked>
+                <div>
+                  <strong>QRIS / GoPay / OVO / Dana</strong>
+                  <div style="font-size:12px;color:var(--muted);">Scan QR instan otomatis terverifikasi</div>
+                </div>
+              </div>
+              <span>📱</span>
+            </label>
+
+            <label class="payment-card">
+              <div class="payment-info">
+                <input type="radio" name="payment" class="payment-radio" value="Virtual Account BCA">
+                <div>
+                  <strong>Virtual Account BCA / Mandiri / BRI</strong>
+                  <div style="font-size:12px;color:var(--muted);">Transfer nomor akun virtual 24 jam</div>
+                </div>
+              </div>
+              <span>🏦</span>
+            </label>
+
+            <label class="payment-card">
+              <div class="payment-info">
+                <input type="radio" name="payment" class="payment-radio" value="Bayar di Tempat (COD)">
+                <div>
+                  <strong>Bayar di Tempat (COD)</strong>
+                  <div style="font-size:12px;color:var(--muted);">Bayar tunai ke kurir saat paket tiba</div>
+                </div>
+              </div>
+              <span>💵</span>
+            </label>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Kolom Kanan: Aside Ringkasan Pesanan -->
+      <aside class="order-summary">
+        <h2 class="section-title">🛒 Ringkasan Pesanan</h2>
+
+        <!-- Dynamic Items Container -->
+        <div id="checkoutItems">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Perhitungan Biaya -->
+        <div class="summary-calc">
+          <div class="calc-row">
+            <span>Subtotal Produk</span>
+            <span id="checkoutSubtotal">Rp 0</span>
+          </div>
+          <div class="calc-row">
+            <span>Biaya Pengiriman</span>
+            <span id="checkoutShipping">Rp 10.000</span>
+          </div>
+          <div class="calc-row discount">
+            <span>Diskon Member Promo</span>
+            <span id="checkoutDiscount">- Rp 5.000</span>
+          </div>
+          <div class="calc-row total">
+            <span>Total Tagihan</span>
+            <span id="checkoutGrandTotal">Rp 0</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-checkout">Bayar Sekarang →</button>
+      </aside>
+    </form>
+  </main>
+
+  <script src="../js/products-data.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/checkout.js"></script>
+</body>
+</html>

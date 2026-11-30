@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnackJoy - Buat Akun Baru</title>
+  <link rel="stylesheet" href="../css/daftar.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="top-nav">
+    <div class="nav-container">
+      <a href="index-landingpage.html" class="logo">SnackJoy</a>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline">Masuk</a>
+        <a href="daftar.html" class="btn btn-primary">Daftar</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Register Container -->
+  <main class="register-wrapper">
+    <div class="register-card">
+
+      <!-- Left Column: Form -->
+      <section class="form-section">
+        <div class="form-header">
+          <h1>Buat Akun Baru</h1>
+          <p class="subtitle">Sudah punya akun? <a href="login.html">Masuk di sini</a></p>
+        </div>
+
+        <form id="registerForm" class="register-form" novalidate>
+          <div class="form-group">
+            <label for="fullName">Nama Lengkap</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Masukkan nama lengkap" value="Arya Dwimulya" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Alamat Email</label>
+            <input type="email" id="email" name="email" placeholder="nama@email.com" value="aryaardyono02@gmail.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="whatsapp">Nomor WhatsApp</label>
+            <input type="tel" id="whatsapp" name="whatsapp" placeholder="08xxxxxxxxxx" value="083847944871" required>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Kata Sandi</label>
+            <div class="input-password-wrapper">
+              <span class="lock-icon">🔒</span>
+              <input type="password" id="password" name="password" placeholder="Minimal 8 karakter" value="password123" required>
+              <button type="button" class="toggle-password" data-target="password" aria-label="Lihat kata sandi">👁️</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Konfirmasi Kata Sandi</label>
+            <div class="input-password-wrapper">
+              <span class="lock-icon">🔒</span>
+              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Ulangi kata sandi" value="password123" required>
+              <button type="button" class="toggle-password" data-target="confirmPassword" aria-label="Lihat konfirmasi kata sandi">👁️</button>
+            </div>
+          </div>
+
+          <div class="form-checkbox">
+            <label class="custom-checkbox">
+              <input type="checkbox" id="terms" checked required>
+              <span class="checkmark">✓</span>
+              <span class="checkbox-label">Saya setuju dengan <a href="#" class="terms-link">Syarat &amp; Ketentuan</a></span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-submit">Daftar Sekarang</button>
+        </form>
+      </section>
+
+      <!-- Right Column: Visual Banner -->
+      <section class="banner-section">
+        <div class="circle-overlay"></div>
+        <a href="index-landingpage.html" class="banner-brand" style="text-decoration:none;">SnackJoy</a>
+
+        <div class="banner-content">
+          <h2>Daftar dulu sebelum belanjaa</h2>
+          <p>Daftar duluu untuk lanjut belanja camilan favoritmu, cek pesanan, dan dapat promo eksklusif member.</p>
+        </div>
+
+        <div class="snack-badges">
+          <div class="snack-badge" title="Donat"><span>🍩</span></div>
+          <div class="snack-badge" title="Permen"><span>🍬</span></div>
+          <div class="snack-badge" title="Kacang"><span>🥜</span></div>
+          <div class="snack-badge" title="Lolipop"><span>🍭</span></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="../js/daftar.js"></script>
+</body>
+</html>

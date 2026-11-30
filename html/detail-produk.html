@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choco Chip Cookies Premium - SnackJoy</title>
+  <link rel="stylesheet" href="../css/detail-produk.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index-landingpage.html" class="logo">SnackJoy</a>
+      <nav class="nav-links">
+        <a href="index-landingpage.html">Beranda</a>
+        <a href="katalog.html">Katalog</a>
+        <a href="produk.html">Produk</a>
+        <a href="riwayat-pesanan.html">Riwayat Pesanan</a>
+        <a href="ulasan.html">Ulasan</a>
+      </nav>
+      <div class="nav-actions">
+        <label class="search">
+          <span>🔍</span>
+          <input type="text" placeholder="Cari camilan favorit mu...">
+        </label>
+        <a href="keranjang.html" class="icon-btn" aria-label="Keranjang">🛒<span class="badge" id="cartBadge">0</span></a>
+        <a href="login.html" class="icon-btn user" aria-label="Akun">👤</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+      <a href="index-landingpage.html">Beranda</a> / <a href="katalog.html">Katalog</a> / <a href="katalog.html" id="bcCategory">Cookies</a> / <strong id="bcProductName">Choco Chip Cookies</strong>
+    </nav>
+
+    <section class="product">
+      <!-- Galeri -->
+      <div class="gallery">
+        <div class="main-image">
+          <img src="../assets/images/choco-chip-cookies.png" alt="Choco Chip Cookies Premium" id="mainImg">
+          <button class="wish" aria-label="Tambah ke wishlist">♡</button>
+        </div>
+        <div class="thumbs">
+          <button class="thumb active"><img src="../assets/images/choco-chip-cookies.png" alt="Original"></button>
+          <button class="thumb"><img src="../assets/images/download (6).jpg" alt="Matcha Choco"></button>
+          <button class="thumb"><img src="../assets/images/download (7).jpg" alt="Red Velvet"></button>
+        </div>
+      </div>
+
+      <!-- Info produk -->
+      <div class="info">
+        <span class="tag" id="productCategoryTag">Cookies</span>
+        <h1 id="productTitle">Choco Chip Cookies Premium</h1>
+
+        <div class="meta">
+          <span><span class="star">★</span> <span id="productRating">4.9</span></span>
+          <span class="sep"></span>
+          <span id="productReviewCount">128 ulasan</span>
+          <span class="sep"></span>
+          <span>2,4rb terjual</span>
+          <span class="sep"></span>
+          <span class="stock"><i></i> Stok tersedia</span>
+        </div>
+
+        <div class="card price-card">
+          <span class="price" id="productPrice">Rp 24.500</span>
+          <span class="old-price" id="productOldPrice">Rp 35.000</span>
+          <span class="discount" id="productDiscount">-30%</span>
+        </div>
+
+        <div class="option">
+          <p class="label">Pilihan Varian Rasa</p>
+          <div class="chips" id="variantsContainer">
+            <button class="chip selected">Original</button>
+            <button class="chip">Double Chocolate</button>
+          </div>
+        </div>
+
+        <div class="option">
+          <p class="label">Ukuran Kemasan <span class="hint">pilih salah satu</span></p>
+          <div class="chips" id="sizesContainer">
+            <button class="chip selected">250g</button>
+            <button class="chip">350g</button>
+          </div>
+        </div>
+
+        <div class="option">
+          <p class="label">Jumlah</p>
+          <div class="qty">
+            <button type="button" id="minus" aria-label="Kurangi">–</button>
+            <span id="qty">1</span>
+            <button type="button" id="plus" aria-label="Tambah">+</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-outline" id="btnAddToCart">🛒 Keranjang</button>
+          <a href="checkout.html" class="btn btn-primary" id="btnBuyNow" style="display:inline-flex;align-items:center;justify-content:center;">Beli Sekarang</a>
+        </div>
+
+        <ul class="card benefits">
+          <li>
+            <span class="ico">🚚</span>
+            <strong>Gratis ongkir</strong>
+            <span>Untuk pembelian minimal Rp 50.000 (radius 5 km)</span>
+          </li>
+          <li>
+            <span class="ico">💧</span>
+            <strong>Garansi Renyah</strong>
+            <span>Rusak atau melempem? Kami ganti baru 100%</span>
+          </li>
+          <li>
+            <span class="ico">↩</span>
+            <strong>7 Hari Pengembalian</strong>
+            <span>Bisa retur jika produk tidak sesuai</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Tab deskripsi -->
+  <section class="tabs-section">
+    <div class="container">
+      <div class="tabs">
+        <button class="tab active">Deskripsi</button>
+        <button class="tab">Ulasan (128)</button>
+      </div>
+    </div>
+  </section>
+  <section class="description">
+    <div class="container">
+      <p id="productDescription">Cookies premium dengan potongan cokelat Belgia melimpah, dipanggang setiap hari menggunakan mentega asli dan gula kelapa. Teksturnya renyah di luar, lembut di dalam. Dikemas dalam toples kedap udara agar kerenyahan tetap terjaga hingga 30 hari.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="brand">
+        <h3 class="logo"><a href="index-landingpage.html" style="color:inherit;text-decoration:none;">SnackJoy</a></h3>
+        <p>Toko camilan online yang menyediakan snack berkualitas dengan harga terjangkau. Dikirim ke seluruh Indonesia.</p>
+      </div>
+
+      <div>
+        <h4>Navigasi</h4>
+        <ul class="links">
+          <li><a href="index-landingpage.html">Beranda</a></li>
+          <li><a href="katalog.html">Katalog</a></li>
+          <li><a href="detail-produk.html">Produk</a></li>
+          <li><a href="index-landingpage.html#ulasan">Ulasan</a></li>
+          <li><a href="index-landingpage.html">Tentang Kami</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Hubungi Kami</h4>
+        <ul class="contacts">
+          <li><span class="ico">✉</span><div><strong>Email</strong><span>hello@snackjoy.id</span></div></li>
+          <li><span class="ico">📞</span><div><strong>Telepon</strong><span>0888-8888-8888</span></div></li>
+          <li><span class="ico">💬</span><div><strong>WhatsApp</strong><span>0888-8888-8888</span></div></li>
+          <li><span class="ico">📍</span><div><strong>Alamat</strong><span>Jl. Tenimbar No.22, Kasin, Kec. Klojen, Kota Malang, Jawa Timur 65117</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/cart.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/products-data.js"></script>
+  <script src="../js/detail-produk.js"></script>
+</body>
+</html>

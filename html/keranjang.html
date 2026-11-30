@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnackJoy - Keranjang Belanja</title>
+  <link rel="stylesheet" href="../css/keranjang.css">
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index-landingpage.html" class="logo">SnackJoy</a>
+
+      <nav class="nav-links">
+        <a href="index-landingpage.html">Beranda</a>
+        <a href="katalog.html">Katalog</a>
+        <a href="produk.html">Produk</a>
+        <a href="riwayat-pesanan.html">Riwayat Pesanan</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="keranjang.html" class="icon-btn" aria-label="Keranjang">
+          <span>🛒</span>
+          <span class="badge" id="cartBadge">0</span>
+        </a>
+        <a href="login.html" class="icon-btn" aria-label="Profil Akun">
+          <span>👤</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Page Header -->
+    <div class="page-title">
+      <h1>Keranjang Belanja</h1>
+      <p>Periksa kembali daftar camilan lezat yang ingin kamu pesan</p>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-cart" style="display:none;">
+      <div class="empty-cart-icon">🛒</div>
+      <h3>Keranjang Belanja Masih Kosong</h3>
+      <p>Yuk, cari camilan favoritmu di katalog SnackJoy sekarang!</p>
+      <a href="katalog.html" class="btn-shop">Jelajahi Produk Sekarang →</a>
+    </div>
+
+    <!-- Layout Cart + Summary -->
+    <div class="cart-layout" id="cartContent">
+      <!-- Kolom Kiri: Daftar Produk -->
+      <section class="cart-box">
+        <div class="cart-box-header">
+          <h2>Daftar Produk (<span id="itemCount">0 Produk</span>)</h2>
+          <button id="clearCartBtn" class="btn-clear">Kosongkan Keranjang</button>
+        </div>
+
+        <div class="cart-list" id="cartList">
+          <!-- Rendered dynamically by js/keranjang.js -->
+        </div>
+      </section>
+
+      <!-- Kolom Kanan: Summary Belanja -->
+      <aside class="summary-aside">
+        <h2>Ringkasan Belanja</h2>
+
+        <!-- Voucher Input -->
+        <div class="voucher-box">
+          <input type="text" id="voucherInput" placeholder="Kode kupon: SNACKHEMAT">
+          <button type="button" id="applyVoucherBtn" class="btn-apply-voucher">Gunakan</button>
+        </div>
+        <div id="voucherMsg" class="voucher-msg" style="display:none;"></div>
+
+        <!-- Rincian Biaya -->
+        <div class="summary-rows">
+          <div class="summary-row">
+            <span>Total Harga Produk</span>
+            <span id="cartSubtotal">Rp 0</span>
+          </div>
+          <div class="summary-row discount">
+            <span>Diskon Member Promo</span>
+            <span id="cartDiscount">- Rp 5.000</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total Tagihan</span>
+            <span id="cartTotal">Rp 0</span>
+          </div>
+        </div>
+
+        <a href="checkout.html" class="btn-checkout-primary">Lanjut ke Pembayaran →</a>
+        <a href="katalog.html" class="btn-continue-shop">← Lanjut Belanja Camilan</a>
+      </aside>
+    </div>
+  </main>
+
+  <script src="../js/products-data.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/keranjang.js"></script>
+</body>
+</html>

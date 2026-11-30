@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnackJoy - Kelola Profil Saya</title>
+  <link rel="stylesheet" href="../css/profil.css">
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index-landingpage.html" class="logo">SnackJoy</a>
+
+      <nav class="nav-links">
+        <a href="index-landingpage.html">Beranda</a>
+        <a href="katalog.html">Katalog</a>
+        <a href="produk.html">Produk</a>
+        <a href="riwayat-pesanan.html">Riwayat Pesanan</a>
+        <a href="ulasan.html">Ulasan</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="keranjang.html" style="font-size:16px;">🛒</a>
+        <a href="profil.html" style="font-size:16px;margin-left:14px;" class="active">👤</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb">
+      <a href="index-landingpage.html">Beranda</a> / <strong>Kelola Profil</strong>
+    </nav>
+
+    <div class="profile-card">
+      <div class="profile-header">
+        <div class="avatar-large" id="displayAvatar">A</div>
+        <div class="profile-meta">
+          <h1 id="displayName">Arya Dwimulya</h1>
+          <p id="displayEmail">aryaardyomo02@gmail.com</p>
+          <span class="member-badge" id="displayMemberSince">Member SnackJoy</span>
+        </div>
+      </div>
+
+      <form id="profileForm">
+        <div class="profile-form-grid">
+          <div class="form-group">
+            <label for="profileName">Nama Lengkap</label>
+            <input type="text" id="profileName" required>
+          </div>
+
+          <div class="form-group">
+            <label for="profileEmail">Alamat Email</label>
+            <input type="email" id="profileEmail" required>
+          </div>
+
+          <div class="form-group">
+            <label for="profilePhone">Nomor WhatsApp / Telepon</label>
+            <input type="tel" id="profilePhone" required>
+          </div>
+
+          <div class="form-group">
+            <label for="profileRole">Status Keanggotaan</label>
+            <input type="text" id="profileRole" value="Silver Member SnackJoy (Diskon 5%)" disabled style="background:#f0eade;color:#666;">
+          </div>
+
+          <div class="form-group full">
+            <label for="profileAddress">Alamat Pengiriman Utama</label>
+            <textarea id="profileAddress" rows="3" required></textarea>
+          </div>
+        </div>
+
+        <div class="profile-actions">
+          <button type="button" id="pageLogoutBtn" class="btn-logout">🚪 Keluar Akun</button>
+          <button type="submit" class="btn-save">Simpan Perubahan Profil</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/profil.js"></script>
+</body>
+</html>

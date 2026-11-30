@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semua Produk — SnackJoy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/produk.css?v=2.0">
+</head>
+<body class="all-products">
+
+  <!-- Navbar Persis Figma -->
+  <header class="navbar">
+    <div class="navbar__inner">
+      <a class="logo" href="index-landingpage.html">SnackJoy</a>
+      <nav class="nav-menu" aria-label="Navigasi utama">
+        <a href="index-landingpage.html">Beranda</a>
+        <a href="katalog.html">Katalog</a>
+        <a href="produk.html" class="is-active" aria-current="page">Produk</a>
+        <a href="riwayat-pesanan.html">Riwayat Pesanan</a>
+        <a href="ulasan.html">Ulasan</a>
+      </nav>
+      <div class="nav-tools">
+        <input class="search" id="searchInput" type="search" placeholder="🔍 Cari camilan favoritmu..." aria-label="Cari camilan">
+        <a class="icon-btn" href="keranjang.html" aria-label="Keranjang">
+          <span>🛒</span>
+          <span class="badge" id="cartBadge">0</span>
+        </a>
+        <a class="icon-btn" href="login.html" aria-label="Akun saya">
+          <span>👤</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Utama Halaman Semua Produk (Figma node 97:7261) -->
+  <main>
+    <div class="container">
+      <header class="page-head">
+        <h1 class="page-title">Semua Produk</h1>
+      </header>
+
+      <!-- Chips Bar Kategori Filter -->
+      <div class="chips-bar" data-chips="cards">
+        <div class="chips">
+          <button class="chip is-active" data-cat="Semua">Semua</button>
+          <button class="chip" data-cat="Cookies">Cookies</button>
+          <button class="chip" data-cat="Keripik">Keripik</button>
+          <button class="chip" data-cat="Biskuit">Biskuit</button>
+          <button class="chip" data-cat="Wafer">Wafer</button>
+          <button class="chip" data-cat="Kacang">Kacang &amp; Sehat</button>
+        </div>
+      </div>
+
+      <!-- Toolbar Hasil & Sorting -->
+      <div class="card toolbar">
+        <span id="resultText">Menampilkan <b>1–8</b> dari <b>18</b> produk</span>
+        <select id="sortSelect" aria-label="Urutkan">
+          <option value="terlaris">Terlaris</option>
+          <option value="termurah">Harga Terendah</option>
+          <option value="termahal">Harga Tertinggi</option>
+          <option value="rating">Rating Tertinggi</option>
+        </select>
+      </div>
+
+      <!-- Grid Produk (4 Kolom Sesuai Figma node 97:7261) -->
+      <div class="product-grid" id="productGrid">
+        <!-- Card produk dirender dinamis oleh js/produk.js dan fallback HTML -->
+        <article class="product-card" data-cat="Cookies">
+          <div class="product-card__img">
+            <a href="detail-produk.html?id=1"><img src="../assets/images/choco-chip-cookies.png" alt="Choco Chip Cookies Premium"></a>
+            <button class="wish" aria-label="Favorit">🤍</button>
+          </div>
+          <span class="product-card__cat">Cookies</span>
+          <h3 class="product-card__name"><a href="detail-produk.html?id=1">Choco Chip Cookies Premium</a></h3>
+          <div class="rating"><span class="star">★</span><span>4.9 · 128 ulasan</span></div>
+          <div class="price"><b>Rp 24.500</b><s>Rp 35.000</s></div>
+          <button class="btn btn--dark btn-add-cart" data-id="1">+ Keranjang</button>
+        </article>
+
+        <article class="product-card" data-cat="Cookies">
+          <div class="product-card__img">
+            <a href="detail-produk.html?id=2"><img src="../assets/images/Ultra Fudgy Double Chocolate Cookies _ Gooey Lava Center Recipe.jpg" alt="Double Choco Melt Cookies"></a>
+            <button class="wish" aria-label="Favorit">🤍</button>
+          </div>
+          <span class="product-card__cat">Cookies</span>
+          <h3 class="product-card__name"><a href="detail-produk.html?id=2">Double Choco Melt Cookies</a></h3>
+          <div class="rating"><span class="star">★</span><span>4.8 · 96 ulasan</span></div>
+          <div class="price"><b>Rp 26.000</b><s>Rp 36.000</s></div>
+          <button class="btn btn--dark btn-add-cart" data-id="2">+ Keranjang</button>
+        </article>
+
+        <article class="product-card" data-cat="Keripik">
+          <div class="product-card__img">
+            <a href="detail-produk.html?id=4"><img src="../assets/images/keripik-kentang.png" alt="Keripik Kentang Balado Pedas"></a>
+            <button class="wish" aria-label="Favorit">🤍</button>
+          </div>
+          <span class="product-card__cat">Keripik</span>
+          <h3 class="product-card__name"><a href="detail-produk.html?id=4">Keripik Kentang Balado Pedas</a></h3>
+          <div class="rating"><span class="star">★</span><span>4.9 · 312 ulasan</span></div>
+          <div class="price"><b>Rp 18.000</b><s>Rp 25.000</s></div>
+          <button class="btn btn--dark btn-add-cart" data-id="4">+ Keranjang</button>
+        </article>
+
+        <article class="product-card" data-cat="Keripik">
+          <div class="product-card__img">
+            <a href="detail-produk.html?id=6"><img src="../assets/images/BASRENG PEDAS DAUN JERUK (500gram) kiloan cemilan snack viral Bandung.jpg" alt="Basreng Pedas Daun Jeruk"></a>
+            <button class="wish" aria-label="Favorit">🤍</button>
+          </div>
+          <span class="product-card__cat">Keripik</span>
+          <h3 class="product-card__name"><a href="detail-produk.html?id=6">Basreng Pedas Daun Jeruk</a></h3>
+          <div class="rating"><span class="star">★</span><span>4.9 · 410 ulasan</span></div>
+          <div class="price"><b>Rp 15.000</b><s>Rp 20.000</s></div>
+          <button class="btn btn--dark btn-add-cart" data-id="6">+ Keranjang</button>
+        </article>
+
+        <article class="product-card" data-cat="Biskuit">
+          <div class="product-card__img">
+            <a href="detail-produk.html?id=7"><img src="../assets/images/biskuit-gandum.png" alt="Biskuit Gandum Oat Crunch"></a>
+            <button class="wish" aria-label="Favorit">🤍</button>
+          </div>
+          <span class="product-card__cat">Biskuit</span>
+          <h3 class="product-card__name"><a href="detail-produk.html?id=7">Biskuit Gandum Oat Crunch</a></h3>
+          <div class="rating"><span class="star">★</span><span>4.7 · 89 ulasan</span></div>
+          <div class="price"><b>Rp 16.500</b><s>Rp 22.000</s></div>
+          <button class="btn btn--dark btn-add-cart" data-id="7">+ Keranjang</button>
+        </article>
+
+        <article class="product-card" data-cat="Biskuit">
+          <div class="product-card__img">
+            <a href="detail-produk.html?id=10"><img src="../assets/images/Roma Marie Gold.jpg" alt="Marie Gold Susu Panggang"></a>
+            <button class="wish" aria-label="Favorit">🤍</button>
+          </div>
+          <span class="product-card__cat">Biskuit</span>
+          <h3 class="product-card__name"><a href="detail-produk.html?id=10">Marie Gold Susu Panggang</a></h3>
+          <div class="rating"><span class="star">★</span><span>4.8 · 142 ulasan</span></div>
+          <div class="price"><b>Rp 13.500</b><s>Rp 18.000</s></div>
+          <button class="btn btn--dark btn-add-cart" data-id="10">+ Keranjang</button>
+        </article>
+
+        <article class="product-card" data-cat="Wafer">
+          <div class="product-card__img">
+            <a href="detail-produk.html?id=13"><img src="../assets/images/wafer-coklat.png" alt="Wafer Coklat Double Melt"></a>
+            <button class="wish" aria-label="Favorit">🤍</button>
+          </div>
+          <span class="product-card__cat">Wafer</span>
+          <h3 class="product-card__name"><a href="detail-produk.html?id=13">Wafer Coklat Double Melt</a></h3>
+          <div class="rating"><span class="star">★</span><span>4.9 · 188 ulasan</span></div>
+          <div class="price"><b>Rp 14.000</b><s>Rp 19.000</s></div>
+          <button class="btn btn--dark btn-add-cart" data-id="13">+ Keranjang</button>
+        </article>
+
+        <article class="product-card" data-cat="Wafer">
+          <div class="product-card__img">
+            <a href="detail-produk.html?id=14"><img src="../assets/images/Nabati Wafer Filled With Cheese Cream Flavor, 12pcs_324g.jpg" alt="Wafer Keju Cheddar Gurih"></a>
+            <button class="wish" aria-label="Favorit">🤍</button>
+          </div>
+          <span class="product-card__cat">Wafer</span>
+          <h3 class="product-card__name"><a href="detail-produk.html?id=14">Wafer Keju Cheddar Gurih</a></h3>
+          <div class="rating"><span class="star">★</span><span>4.8 · 175 ulasan</span></div>
+          <div class="price"><b>Rp 14.500</b><s>Rp 20.000</s></div>
+          <button class="btn btn--dark btn-add-cart" data-id="14">+ Keranjang</button>
+        </article>
+      </div>
+
+      <!-- Pagination Persis Figma -->
+      <nav class="pagination" aria-label="Halaman">
+        <button data-dir="prev" aria-label="Sebelumnya">←</button>
+        <button class="is-active">1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>…</button>
+        <button data-dir="next" aria-label="Berikutnya">→</button>
+      </nav>
+      <div style="height:36px"></div>
+    </div>
+  </main>
+
+  <!-- Footer Persis Figma -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a class="logo" href="index-landingpage.html">SnackJoy</a>
+          <p>Toko camilan online yang menyediakan snack berkualitas dengan harga terjangkau. Dikirim ke seluruh Indonesia.</p>
+        </div>
+        <div>
+          <h5>Navigasi</h5>
+          <ul class="footer__links">
+            <li><a href="index-landingpage.html">Beranda</a></li>
+            <li><a href="katalog.html">Katalog</a></li>
+            <li><a href="produk.html">Produk</a></li>
+            <li><a href="ulasan.html">Ulasan</a></li>
+            <li><a href="index-landingpage.html#tentang">Tentang Kami</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Hubungi Kami</h5>
+          <div class="contact">
+            <span>📧</span>
+            <div><b>Email</b><a href="mailto:hello@snackjoy.id">hello@snackjoy.id</a></div>
+          </div>
+          <div class="contact">
+            <span>📞</span>
+            <div><b>Telepon</b>0888-8888-8888</div>
+          </div>
+          <div class="contact">
+            <span>💬</span>
+            <div><b>WhatsApp</b>0888-8888-8888</div>
+          </div>
+          <div class="contact">
+            <span>📍</span>
+            <div><b>Alamat</b>Jl. Tanimbar No.22, Kasin, Kec. Klojen, Kota Malang, Jawa Timur 65117</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bar">
+        <span>© 2025 SnackJoy. Seluruh hak cipta dilindungi.</span>
+        <span>Dibuat dengan 🧡 di Indonesia</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/cart.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/products-data.js"></script>
+  <script src="../js/produk.js"></script>
+</body>
+</html>
