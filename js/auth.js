@@ -4,34 +4,76 @@
 // Tanpa localStorage
 // =====================================================
 
-// Data user aktif (simulasi login, disimpan di variabel)
+// Data user aktif (simulasi data default)
 var snackUser = {
   name: "Arya Dwimulya",
   email: "aryaardyomo02@gmail.com",
   phone: "083847944871",
   address: "Jl. Tenimbar No.22, Kasin, Kec. Klojen, Kota Malang",
   joinedDate: "November 2026",
-  isLoggedIn: true
+  isLoggedIn: false
 };
 
-// Ambil data user
+// Ambil data user sesuai status login (berdasarkan URL / session / in-memory, tanpa localStorage)
 function getUser() {
-  if (snackUser && snackUser.isLoggedIn) {
-    return snackUser;
+  var isDetailPage = window.location.pathname.indexOf("detail-produk") !== -1;
+  var urlParams = new URLSearchParams(window.location.search);
+  var loggedIn = isDetailPage;
+
+  if (urlParams.get("login") === "1" || urlParams.get("login") === "true") {
+    loggedIn = true;
   }
+
+  var nameFromSession = null;
+  var emailFromSession = null;
+  try {
+    if (sessionStorage.getItem("snack_is_logged_in") === "true") {
+      loggedIn = true;
+    }
+    nameFromSession = sessionStorage.getItem("snack_user_name");
+    emailFromSession = sessionStorage.getItem("snack_user_email");
+  } catch (e) {}
+
+  if (snackUser && snackUser.isLoggedIn) {
+    loggedIn = true;
+  }
+
+  if (loggedIn) {
+    var name = urlParams.get("name") || nameFromSession || (snackUser && snackUser.name) || "Arya Dwimulya";
+    var email = emailFromSession || (snackUser && snackUser.email) || "aryaardyomo02@gmail.com";
+    return {
+      name: name,
+      email: email,
+      phone: (snackUser && snackUser.phone) || "083847944871",
+      address: (snackUser && snackUser.address) || "Jl. Tenimbar No.22, Kasin, Kec. Klojen, Kota Malang",
+      joinedDate: (snackUser && snackUser.joinedDate) || "November 2026",
+      isLoggedIn: true
+    };
+  }
+
   return null;
 }
 
 // Set/update data user
 function setUser(userData) {
-  snackUser = userData;
+  snackUser = userData || {};
   snackUser.isLoggedIn = true;
+  try {
+    sessionStorage.setItem("snack_is_logged_in", "true");
+    if (snackUser.name) sessionStorage.setItem("snack_user_name", snackUser.name);
+    if (snackUser.email) sessionStorage.setItem("snack_user_email", snackUser.email);
+  } catch (e) {}
   renderNavbarAuth();
 }
 
 // Logout user
 function logoutUser() {
   snackUser = { isLoggedIn: false };
+  try {
+    sessionStorage.removeItem("snack_is_logged_in");
+    sessionStorage.removeItem("snack_user_name");
+    sessionStorage.removeItem("snack_user_email");
+  } catch (e) {}
   alert("Kamu telah berhasil keluar.");
   window.location.href = "index-landingpage.html";
 }
@@ -58,12 +100,20 @@ function renderNavbarAuth() {
     }
   }
 
-  if (!guestNav || !userNav) return;
+  if (guestNav && userNav) {
+    if (user && user.name) {
+      guestNav.style.display = "none";
+      userNav.style.display = "block";
+    } else {
+      guestNav.style.display = "flex";
+      userNav.style.display = "none";
+    }
+  } else {
+    if (guestNav) guestNav.style.display = "flex";
+    if (userNav) userNav.style.display = (user && user.name) ? "block" : "none";
+  }
 
   if (user && user.name) {
-    guestNav.style.display = "none";
-    userNav.style.display = "block";
-
     var initial = user.name.trim().charAt(0).toUpperCase();
     var nameParts = user.name.trim().split(" ");
     var firstName = nameParts[0];
@@ -72,9 +122,6 @@ function renderNavbarAuth() {
     if (navUserName) navUserName.textContent = firstName;
     if (dropdownFullName) dropdownFullName.textContent = user.name;
     if (dropdownEmail) dropdownEmail.textContent = user.email || "member@snackjoy.id";
-  } else {
-    guestNav.style.display = "flex";
-    userNav.style.display = "none";
   }
 }
 

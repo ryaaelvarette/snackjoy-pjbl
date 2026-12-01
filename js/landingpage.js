@@ -194,12 +194,14 @@ document.addEventListener("DOMContentLoaded", function () {
       }
       if (!pill) return;
 
-      var allPills = pillsCont.querySelectorAll(".pill");
+      var allPills = pillsCont.querySelectorAll(".pill, .tombol-kategori");
       var i;
       for (i = 0; i < allPills.length; i++) {
         allPills[i].classList.remove("active");
+        allPills[i].classList.remove("aktif");
       }
       pill.classList.add("active");
+      pill.classList.add("aktif");
       activeCat = pill.getAttribute("data-cat") || "Cookies";
       if (searchInp) {
         searchInp.value = "";

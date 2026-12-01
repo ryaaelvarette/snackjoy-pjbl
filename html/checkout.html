@@ -46,27 +46,27 @@
           <div class="kisi-formulir form-grid">
             <div class="grup-input form-group">
               <label for="name">Nama Penerima</label>
-              <input type="text" id="name" placeholder="Nama lengkap penerima" value="Arya Dwimulya" required>
+              <input type="text" id="name" placeholder="Nama lengkap penerima" value="" required>
             </div>
             <div class="grup-input form-group">
               <label for="phone">Nomor WhatsApp</label>
-              <input type="tel" id="phone" placeholder="08xxxxxxxxxx" value="083847944871" required>
+              <input type="tel" id="phone" placeholder="08xxxxxxxxxx" value="" required>
             </div>
             <div class="grup-input lebar-penuh form-group full-width">
               <label for="address">Alamat Lengkap</label>
-              <textarea id="address" rows="3" placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan" required>Jl. Tenimbar No. 22, Kel. Kasin, Kec. Klojen</textarea>
+              <textarea id="address" rows="3" placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan" required></textarea>
             </div>
             <div class="grup-input form-group">
               <label for="city">Kota / Kabupaten</label>
-              <input type="text" id="city" placeholder="Pilih kota/kabupaten" value="Kota Malang" required>
+              <input type="text" id="city" placeholder="Pilih kota/kabupaten" value="" required>
             </div>
             <div class="grup-input form-group">
               <label for="postalCode">Kode Pos</label>
-              <input type="text" id="postalCode" placeholder="65117" value="65117" required>
+              <input type="text" id="postalCode" placeholder="65117" value="" required>
             </div>
             <div class="grup-input lebar-penuh form-group full-width">
               <label for="notes">Catatan Pesanan (Opsional)</label>
-              <input type="text" id="notes" placeholder="Contoh: Titipkan di satpam, jangan dibanting">
+              <input type="text" id="notes" placeholder="Contoh: Titipkan di satpam, jangan dibanting" value="">
             </div>
           </div>
         </div>
@@ -77,7 +77,8 @@
           <div class="grup-input form-group">
             <label for="courier">Pilih Jasa Kurir</label>
             <select id="courier" required>
-              <option value="regular" selected>Reguler (2-3 hari) - Rp 10.000</option>
+              <option value="" disabled selected>-- Pilih Jasa Kurir --</option>
+              <option value="regular">Reguler (2-3 hari) - Rp 10.000</option>
               <option value="express">Express (1-2 hari) - Rp 18.000</option>
               <option value="instant">Instant Kurir (Hari ini sampai) - Rp 25.000</option>
             </select>
@@ -89,9 +90,9 @@
           <h2 class="judul-bagian section-title">💳 Metode Pembayaran</h2>
           <div class="pilihan-bayar payment-options">
 
-            <label class="kartu-bayar payment-card selected terpilih">
+            <label class="kartu-bayar payment-card">
               <div class="info-bayar payment-info">
-                <input type="radio" name="payment" class="radio-bayar payment-radio" value="QRIS" checked>
+                <input type="radio" name="payment" class="radio-bayar payment-radio" value="QRIS" required>
                 <div>
                   <strong>QRIS (Semua E-Wallet &amp; Mobile Banking)</strong>
                   <p style="font-size:12px;color:#8a8a8a;margin-top:2px;">Scan langsung via GoPay, OVO, Dana, BCA, Mandiri</p>
@@ -102,7 +103,7 @@
 
             <label class="kartu-bayar payment-card">
               <div class="info-bayar payment-info">
-                <input type="radio" name="payment" class="radio-bayar payment-radio" value="Transfer Bank Virtual Account">
+                <input type="radio" name="payment" class="radio-bayar payment-radio" value="Transfer Bank Virtual Account" required>
                 <div>
                   <strong>Transfer Bank (Virtual Account)</strong>
                   <p style="font-size:12px;color:#8a8a8a;margin-top:2px;">BCA, Mandiri, BNI, BRI otomatis terverifikasi</p>
@@ -113,7 +114,7 @@
 
             <label class="kartu-bayar payment-card">
               <div class="info-bayar payment-info">
-                <input type="radio" name="payment" class="radio-bayar payment-radio" value="Bayar di Tempat (COD)">
+                <input type="radio" name="payment" class="radio-bayar payment-radio" value="Bayar di Tempat (COD)" required>
                 <div>
                   <strong>Bayar di Tempat (COD)</strong>
                   <p style="font-size:12px;color:#8a8a8a;margin-top:2px;">Bayar tunai ke kurir saat paket tiba</p>
@@ -161,6 +162,7 @@
     </form>
   </main>
 
+  <script src="../js/products-data.js"></script>
   <script src="../js/cart.js"></script>
   <script src="../js/auth.js"></script>
   <script src="../js/checkout.js"></script>

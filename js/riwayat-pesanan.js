@@ -1,8 +1,3 @@
-// =====================================================
-// SnackJoy - Riwayat Pesanan (Murni JS Dasar)
-// Fungsi: tampil daftar pesanan, filter berdasarkan
-//         status (semua / diproses / dikirim / selesai)
-// =====================================================
 
 document.addEventListener("DOMContentLoaded", function () {
   var ordersContainer = document.getElementById("ordersContainer");

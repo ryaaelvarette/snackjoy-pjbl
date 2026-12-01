@@ -14,8 +14,15 @@ document.addEventListener("DOMContentLoaded", function () {
   var checkoutForm    = document.getElementById("checkoutForm");
 
   var cart       = getCart();
-  var biayaKurir = 10000;
+  var biayaKurir = 0;
   var diskon     = 5000;
+
+  // Update badge user jika sedang login, form tetap kosong agar bisa diisi
+  var user = (typeof getUser === "function") ? getUser() : null;
+  var userBadgeEl = document.getElementById("checkoutUserName");
+  if (user && user.name && userBadgeEl) {
+    userBadgeEl.textContent = user.name;
+  }
 
   // Format Rupiah (manual, tanpa padStart)
   function formatRupiah(num) {
@@ -74,7 +81,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (subtotalEl)   subtotalEl.textContent   = formatRupiah(subtotal);
-    if (shippingEl)   shippingEl.textContent   = formatRupiah(biayaKurir);
+    if (shippingEl)   shippingEl.textContent   = biayaKurir > 0 ? formatRupiah(biayaKurir) : "Rp 0 (Pilih kurir)";
     if (discountEl)   discountEl.textContent   = "- " + formatRupiah(diskon);
     if (grandTotalEl) grandTotalEl.textContent = formatRupiah(total);
   }
@@ -85,7 +92,8 @@ document.addEventListener("DOMContentLoaded", function () {
       var val = courierSelect.value;
       if (val === "instant")       biayaKurir = 25000;
       else if (val === "express")  biayaKurir = 18000;
-      else                         biayaKurir = 10000;
+      else if (val === "regular")  biayaKurir = 10000;
+      else                         biayaKurir = 0;
       renderSummary();
     });
   }
@@ -98,8 +106,10 @@ document.addEventListener("DOMContentLoaded", function () {
       var j;
       for (j = 0; j < paymentCards.length; j++) {
         paymentCards[j].classList.remove("selected");
+        paymentCards[j].classList.remove("terpilih");
       }
       this.classList.add("selected");
+      this.classList.add("terpilih");
       var radio = this.querySelector(".payment-radio");
       if (radio) radio.checked = true;
     });
@@ -110,18 +120,30 @@ document.addEventListener("DOMContentLoaded", function () {
     checkoutForm.addEventListener("submit", function (e) {
       e.preventDefault();
 
-      var recipientEl = document.getElementById("recipientName");
-      var phoneEl     = document.getElementById("phone");
-      var addressEl   = document.getElementById("address");
-      var cityEl      = document.getElementById("city");
+      var recipientEl  = document.getElementById("name") || document.getElementById("recipientName");
+      var phoneEl      = document.getElementById("phone");
+      var addressEl    = document.getElementById("address");
+      var cityEl       = document.getElementById("city");
+      var postalCodeEl = document.getElementById("postalCode");
 
-      var recipientName = recipientEl ? recipientEl.value.trim() : "";
-      var phone         = phoneEl     ? phoneEl.value.trim()     : "";
-      var address       = addressEl   ? addressEl.value.trim()   : "";
-      var city          = cityEl      ? cityEl.value.trim()      : "";
+      var recipientName = recipientEl  ? recipientEl.value.trim()  : "";
+      var phone         = phoneEl      ? phoneEl.value.trim()      : "";
+      var address       = addressEl    ? addressEl.value.trim()    : "";
+      var city          = cityEl       ? cityEl.value.trim()       : "";
+      var postalCode    = postalCodeEl ? postalCodeEl.value.trim() : "";
+
+      if (!recipientName || !phone || !address || !city || !postalCode) {
+        alert("Harap lengkapi seluruh formulir pengiriman!");
+        return;
+      }
+
+      if (!courierSelect || !courierSelect.value) {
+        alert("Harap pilih metode pengiriman terlebih dahulu!");
+        return;
+      }
 
       // Cari metode pembayaran terpilih
-      var selectedPayment = "QRIS";
+      var selectedPayment = "";
       var paymentInputs = document.querySelectorAll('input[name="payment"]');
       var j;
       for (j = 0; j < paymentInputs.length; j++) {
@@ -131,16 +153,13 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       }
 
-      // Ambil teks kurir terpilih
-      var courierText = "Reguler";
-      if (courierSelect && courierSelect.options && courierSelect.selectedIndex >= 0) {
-        courierText = courierSelect.options[courierSelect.selectedIndex].text;
-      }
-
-      if (!recipientName || !phone || !address || !city) {
-        alert("Harap lengkapi seluruh formulir pengiriman!");
+      if (!selectedPayment) {
+        alert("Harap pilih metode pembayaran terlebih dahulu!");
         return;
       }
+
+      // Ambil teks kurir terpilih
+      var courierText = courierSelect.options[courierSelect.selectedIndex].text;
 
       // Buat nomor pesanan acak
       var orderNumber = "SJ-" + Math.floor(10000 + Math.random() * 90000);

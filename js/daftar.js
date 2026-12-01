@@ -69,17 +69,19 @@ document.addEventListener("DOMContentLoaded", function () {
       var bulan = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
       var joinedDate = bulan[today.getMonth()] + " " + today.getFullYear();
 
-      setUser({
-        name: fullName,
-        email: email,
-        phone: whatsapp,
-        address: "Jl. Tenimbar No.22, Kasin, Kec. Klojen, Kota Malang",
-        joinedDate: joinedDate,
-        isLoggedIn: true
-      });
+      if (typeof setUser === "function") {
+        setUser({
+          name: fullName,
+          email: email,
+          phone: whatsapp,
+          address: "Jl. Tenimbar No.22, Kasin, Kec. Klojen, Kota Malang",
+          joinedDate: joinedDate,
+          isLoggedIn: true
+        });
+      }
 
       alert("Pendaftaran berhasil!\nSelamat datang di SnackJoy, " + fullName + "!\nKamu sudah otomatis masuk.");
-      window.location.href = "index-landingpage.html";
+      window.location.href = "index-landingpage.html?login=1&name=" + encodeURIComponent(fullName);
     });
   }
 });

@@ -110,60 +110,48 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // === Handle Chip Selection (Varian & Ukuran) ===
-  var chipGroups = document.querySelectorAll(".chips");
+  var chipGroups = [variantsContainer, sizesContainer];
   for (i = 0; i < chipGroups.length; i++) {
-    chipGroups[i].addEventListener("click", function (e) {
-      var chip = e.target;
-      if (!chip.classList.contains("chip")) return;
-      var allChips = this.querySelectorAll(".chip");
-      var j;
-      for (j = 0; j < allChips.length; j++) {
-        allChips[j].classList.remove("selected");
-      }
-      chip.classList.add("selected");
-    });
+    if (chipGroups[i]) {
+      chipGroups[i].addEventListener("click", function (e) {
+        var chip = e.target;
+        if (!chip.classList.contains("chip")) return;
+        var allChips = this.querySelectorAll(".chip");
+        for (var j = 0; j < allChips.length; j++) {
+          allChips[j].classList.remove("selected");
+        }
+        chip.classList.add("selected");
+      });
+    }
   }
 
   // === Galeri Thumbnail ===
-  var thumbsCont = document.querySelector(".thumbs");
+  var thumbsCont = document.getElementById("thumbsContainer");
   if (thumbsCont) {
-    var gallery = (currentProduct.gallery && currentProduct.gallery.length > 0)
-      ? currentProduct.gallery
-      : [currentProduct.image];
-
-    var fullGallery = [];
-    var j;
-    for (j = 0; j < gallery.length; j++) {
-      fullGallery.push(gallery[j]);
+    // Jika produk punya lebih dari 1 foto di products-data.js, pakai dari data.
+    // Jika tidak, pakai 3 foto yang sudah ditulis di HTML.
+    if (currentProduct.gallery && currentProduct.gallery.length > 1) {
+      var thumbHtml = "";
+      for (var j = 0; j < currentProduct.gallery.length; j++) {
+        thumbHtml += '<button class="kotak-gambar-kecil thumb' + (j === 0 ? " active aktif" : "") + '" type="button">' +
+          '<img src="' + currentProduct.gallery[j] + '" alt="' + currentProduct.name + ' ' + (j + 1) + '">' +
+        '</button>';
+      }
+      thumbsCont.innerHTML = thumbHtml;
     }
-    while (fullGallery.length < 3) {
-      fullGallery.push(currentProduct.image);
-    }
 
-    var thumbHtml = "";
-    for (j = 0; j < fullGallery.length; j++) {
-      thumbHtml += '<button class="kotak-gambar-kecil thumb' + (j === 0 ? " active aktif" : "") + '" type="button">' +
-        '<img src="' + fullGallery[j] + '" alt="' + currentProduct.name + ' ' + (j + 1) + '">' +
-      '</button>';
-    }
-    thumbsCont.innerHTML = thumbHtml;
-
-    // Klik thumbnail → ganti gambar utama
-    var thumbImgs = thumbsCont.querySelectorAll(".kotak-gambar-kecil img, .thumb img");
-    for (j = 0; j < thumbImgs.length; j++) {
-      thumbImgs[j].addEventListener("click", function () {
-        if (mainImgEl) mainImgEl.src = this.src;
-        var allThumbs = thumbsCont.querySelectorAll(".kotak-gambar-kecil, .thumb");
-        var k;
-        for (k = 0; k < allThumbs.length; k++) {
-          allThumbs[k].classList.remove("active");
-          allThumbs[k].classList.remove("aktif");
+    // Pasang klik pada seluruh tombol thumbnail
+    var allThumbs = thumbsCont.querySelectorAll(".kotak-gambar-kecil, .thumb");
+    for (var j = 0; j < allThumbs.length; j++) {
+      allThumbs[j].addEventListener("click", function () {
+        var img = this.querySelector("img");
+        if (img && mainImgEl) {
+          mainImgEl.src = img.src;
         }
-        var parentThumb = this.parentElement;
-        if (parentThumb) {
-          parentThumb.classList.add("active");
-          parentThumb.classList.add("aktif");
+        for (var k = 0; k < allThumbs.length; k++) {
+          allThumbs[k].classList.remove("active", "aktif");
         }
+        this.classList.add("active", "aktif");
       });
     }
   }

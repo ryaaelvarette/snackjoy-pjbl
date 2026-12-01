@@ -33,24 +33,24 @@
         <form id="registerForm" class="formulir-daftar" novalidate>
           <div class="grup-input">
             <label for="fullName">Nama Lengkap</label>
-            <input type="text" id="fullName" name="fullName" placeholder="Masukkan nama lengkap" value="Arya Dwimulya" required>
+            <input type="text" id="fullName" name="fullName" placeholder="Masukkan nama lengkap" value="" required>
           </div>
 
           <div class="grup-input">
             <label for="email">Alamat Email</label>
-            <input type="email" id="email" name="email" placeholder="nama@email.com" value="aryaardyono02@gmail.com" required>
+            <input type="email" id="email" name="email" placeholder="nama@email.com" value="" required>
           </div>
 
           <div class="grup-input">
             <label for="whatsapp">Nomor WhatsApp</label>
-            <input type="tel" id="whatsapp" name="whatsapp" placeholder="08xxxxxxxxxx" value="083847944871" required>
+            <input type="tel" id="whatsapp" name="whatsapp" placeholder="08xxxxxxxxxx" value="" required>
           </div>
 
           <div class="grup-input">
             <label for="password">Kata Sandi</label>
             <div class="wadah-input-sandi">
               <span class="ikon-kunci">🔒</span>
-              <input type="password" id="password" name="password" placeholder="Minimal 8 karakter" value="password123" required>
+              <input type="password" id="password" name="password" placeholder="Minimal 8 karakter" value="" required>
               <button type="button" class="tombol-intip-sandi toggle-password" data-target="password">👁️</button>
             </div>
           </div>
@@ -59,13 +59,13 @@
             <label for="confirmPassword">Konfirmasi Kata Sandi</label>
             <div class="wadah-input-sandi">
               <span class="ikon-kunci">🔒</span>
-              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Ulangi kata sandi" value="password123" required>
+              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Ulangi kata sandi" value="" required>
               <button type="button" class="tombol-intip-sandi toggle-password" data-target="confirmPassword">👁️</button>
             </div>
           </div>
 
           <label class="centang-syarat">
-            <input type="checkbox" id="terms" checked required>
+            <input type="checkbox" id="terms" required>
             <span class="tanda-centang">✓</span>
             <span>Saya setuju dengan <a href="#">Syarat &amp; Ketentuan</a></span>
           </label>
@@ -95,6 +95,7 @@
     </div>
   </main>
 
+  <script src="../js/auth.js"></script>
   <script src="../js/daftar.js"></script>
 </body>
 </html>

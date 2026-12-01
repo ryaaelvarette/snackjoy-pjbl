@@ -3,88 +3,45 @@
 // Tanpa localStorage - pakai variabel global di memori
 // =====================================================
 
-// === DATA KERANJANG (in-memory) ===
-var snackCart = [
-  {
-    id: 1,
-    name: "Choco Chip Cookies Premium",
-    price: 24500,
-    oldPrice: 35000,
-    qty: 2,
-    category: "Cookies",
-    image: "../assets/images/choco-chip-cookies.png"
-  },
-  {
-    id: 5,
-    name: "Keripik Singkong Pedas",
-    price: 18000,
-    oldPrice: 25000,
-    qty: 1,
-    category: "Keripik",
-    image: "../assets/images/download (3).jpg"
-  }
-];
+// === DATA KERANJANG (diisi saat user memilih produk) ===
+var snackCart = [];
 
-// === DATA PESANAN (in-memory) ===
-var snackOrders = [
-  {
-    id: "SJ-94819",
-    date: "23 Nov 2026, 14:30",
-    items: [
-      { name: "Wafer Coklat Double Melt", qty: 2, price: 14000, image: "../assets/images/download (8).jpg" },
-      { name: "Keripik Singkong Pedas", qty: 1, price: 18000, image: "../assets/images/download (3).jpg" }
-    ],
-    subtotal: 46000,
-    shipping: 10000,
-    discount: 5000,
-    total: 51000,
-    status: "Selesai",
-    courier: "Reguler (J&T Express)",
-    paymentMethod: "QRIS",
-    recipient: "Arya Dwimulya",
-    address: "Jl. Tenimbar No.22, Kasin, Klojen, Kota Malang"
-  },
-  {
-    id: "SJ-94820",
-    date: "24 Nov 2026, 09:15",
-    items: [
-      { name: "Butter Cookies Klasik", qty: 3, price: 22000, image: "../assets/images/Lemon Crackle Cookies.jpg" }
-    ],
-    subtotal: 66000,
-    shipping: 10000,
-    discount: 0,
-    total: 76000,
-    status: "Sedang Dikirim",
-    courier: "Express (SiCepat)",
-    paymentMethod: "Virtual Account BCA",
-    recipient: "Arya Dwimulya",
-    address: "Jl. Tenimbar No.22, Kasin, Klojen, Kota Malang"
-  }
-];
+// === DATA PESANAN (diisi setelah checkout) ===
+var snackOrders = [];
 
 // === FUNGSI KERANJANG ===
 
 function getCart() {
+  try {
+    var stored = sessionStorage.getItem("snackjoy_cart");
+    if (stored !== null) {
+      return JSON.parse(stored);
+    }
+  } catch (e) {}
   return snackCart;
 }
 
 function saveCart(cart) {
   snackCart = cart;
+  try {
+    sessionStorage.setItem("snackjoy_cart", JSON.stringify(cart));
+  } catch (e) {}
   updateCartBadges();
 }
 
 function addToCart(product) {
+  var cart = getCart();
   var i, existing = null;
-  for (i = 0; i < snackCart.length; i++) {
-    if (snackCart[i].id === product.id) {
-      existing = snackCart[i];
+  for (i = 0; i < cart.length; i++) {
+    if (cart[i].id === product.id && cart[i].name === product.name) {
+      existing = cart[i];
       break;
     }
   }
   if (existing) {
     existing.qty += (product.qty || 1);
   } else {
-    snackCart.push({
+    cart.push({
       id: product.id,
       name: product.name,
       price: product.price,
@@ -94,54 +51,57 @@ function addToCart(product) {
       image: product.image || "../assets/images/choco-chip-cookies.png"
     });
   }
-  updateCartBadges();
+  saveCart(cart);
   showToastNotification('"' + product.name + '" ditambahkan ke keranjang! 🛒');
 }
 
 function updateCartQty(id, delta) {
+  var cart = getCart();
   var i;
-  for (i = 0; i < snackCart.length; i++) {
-    if (snackCart[i].id === id) {
-      snackCart[i].qty += delta;
-      if (snackCart[i].qty <= 0) {
-        snackCart.splice(i, 1);
+  for (i = 0; i < cart.length; i++) {
+    if (cart[i].id === id) {
+      cart[i].qty += delta;
+      if (cart[i].qty <= 0) {
+        cart.splice(i, 1);
       }
       break;
     }
   }
-  updateCartBadges();
+  saveCart(cart);
 }
 
 function removeCartItem(id) {
+  var cart = getCart();
   var i;
-  for (i = 0; i < snackCart.length; i++) {
-    if (snackCart[i].id === id) {
-      snackCart.splice(i, 1);
+  for (i = 0; i < cart.length; i++) {
+    if (cart[i].id === id) {
+      cart.splice(i, 1);
       break;
     }
   }
-  updateCartBadges();
+  saveCart(cart);
 }
 
 function clearCart() {
-  snackCart = [];
-  updateCartBadges();
+  saveCart([]);
 }
 
 function getCartCount() {
+  var cart = getCart();
   var total = 0;
   var i;
-  for (i = 0; i < snackCart.length; i++) {
-    total += snackCart[i].qty;
+  for (i = 0; i < cart.length; i++) {
+    total += cart[i].qty;
   }
   return total;
 }
 
 function getCartSubtotal() {
+  var cart = getCart();
   var total = 0;
   var i;
-  for (i = 0; i < snackCart.length; i++) {
-    total += snackCart[i].price * snackCart[i].qty;
+  for (i = 0; i < cart.length; i++) {
+    total += cart[i].price * cart[i].qty;
   }
   return total;
 }
@@ -158,11 +118,21 @@ function updateCartBadges() {
 // === FUNGSI PESANAN ===
 
 function getOrders() {
+  try {
+    var stored = sessionStorage.getItem("snackjoy_orders");
+    if (stored !== null) {
+      return JSON.parse(stored);
+    }
+  } catch (e) {}
   return snackOrders;
 }
 
 function saveOrder(order) {
-  snackOrders.unshift(order);
+  var orders = getOrders();
+  orders.unshift(order);
+  try {
+    sessionStorage.setItem("snackjoy_orders", JSON.stringify(orders));
+  } catch (e) {}
 }
 
 // === TOAST NOTIFIKASI ===
